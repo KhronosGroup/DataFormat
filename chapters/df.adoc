@@ -813,11 +813,11 @@ descriptor blocks.
 
 [[DescriptorAndDescriptorBlocks]]
 .Data format descriptor and descriptor blocks
-[stripes="none",width="50%",cols="^1a"]
+[stripes="odd",width="50%",cols="^1a"]
 |====
 |_Data format descriptor_
 |
-[cols="^1"]
+[stripes="none",width=99%,cols="^1"]
 !=============
 ! _{nbsp}Descriptor block 1_
 ! _{nbsp}Descriptor block 2_
