@@ -23,8 +23,13 @@
 :trade: ™
 :harr: ↔
 :check: ✓
+ifdef::backend-html5[]
 :vlipsis: ⋮
-
+endif::backend-html5[]
+//  ⋮ (U+22EE) is missing from the font used by the PDF backend.
+ifdef::backend-pdf[]
+:vlipsis: :
+endif::backend-pdf[]
 // Math operators and logic symbols
 :times: ×
 :cdot: ⋅
