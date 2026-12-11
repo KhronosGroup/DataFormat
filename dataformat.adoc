@@ -18,6 +18,7 @@ Andrew Garrard
 :title-logo-image: image:{images}/Khronos_RGB_June18.svg[top="25%"]
 :attribute-missing: warn
 :table-stripes: even
+:icons: font
 
 // Various special / math symbols. This is easier to edit with than Unicode.
 include::{config}/attribs.adoc[]
