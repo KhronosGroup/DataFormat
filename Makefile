@@ -67,9 +67,16 @@ VERBOSE =
 # ADOCEXTS asciidoctor extensions to load
 # ADOCOPTS options for asciidoc->HTML5 output
 
-NOTEOPTS     =
-PATCHVERSION = 1
-SPECREVISION = 1.4.$(PATCHVERSION)
+NOTEOPTS      =
+SPECREVISION  = 1.4
+PATCHVERSION  = 0
+TWEAK         = adoctor
+ifdef PATCHVERSION
+  SPECREVISION := $(SPECREVISION).$(PATCHVERSION)
+endif
+ifdef TWEAK
+  SPECREVISION := $(SPECREVISION)-$(TWEAK)
+endif
 
 # Generate Asciidoc attributes for spec remark
 # Could use `git log -1 --format="%cd"` to get branch commit date
