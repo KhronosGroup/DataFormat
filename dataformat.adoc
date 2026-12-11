@@ -1,12 +1,11 @@
 // Copyright 2014-2026 The Khronos Group Inc.
 // SPDX-License-Identifier: CC-BY-4.0
 
-// :regtitle: is explained in
-// https://discuss.asciidoctor.org/How-to-add-markup-to-author-information-in-document-title-td6488.html
-
-= Khronos Data Format Specification v1.3.1
-:regtitle: pass:q,r[^®^]
+= Khronos^®^ Data Format Specification
 Andrew Garrard
+// The Makefile sets :revnumber: and :revremark: via passing -a options
+// to AsciiDoctor.
+:revdate: {docdatetime}
 :data-uri:
 :!icons:
 :toc2:
@@ -18,6 +17,8 @@ Andrew Garrard
 :docinfodir: {config}/dataformat
 :title-logo-image: image:{images}/Khronos_RGB_June18.svg[top="25%"]
 :attribute-missing: warn
+:table-stripes: even
+:icons: font
 
 // Various special / math symbols. This is easier to edit with than Unicode.
 include::{config}/attribs.adoc[]
