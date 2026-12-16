@@ -78,7 +78,7 @@ to a subset.
 
 Each block can contain data in one of eight modes. The mode is identified by
 the lowest bits of the lowest byte. It is encoded as zero or more zeros
-followed by a one. For example, using `x' to indicate a bit not included in
+followed by a one. For example, using '`x`' to indicate a bit not included in
 the mode number, mode 0 is encoded as xxxxxxx1 in the low byte in binary,
 mode 5 is xx100000, and mode 7 is 10000000. Encoding the low byte as zero is
 reserved and should not be used when encoding a BC7 texture. Hardware

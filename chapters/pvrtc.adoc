@@ -337,7 +337,7 @@ The 3-bit alpha channel values are expanded to 4 bits by zero padding:
 
 * _A_^2^_A_^1^_A_^0^ becomes _A_^2^_A_^1^_A_^0^0
 
-If the color is 'opaque', then the alpha channel is expanded to the 4-bit value, 0b1111.
+If the color is _opaque_, then the alpha channel is expanded to the 4-bit value, 0b1111.
 
 For each channel _C_ of each color (*Color A* and *Color B*), the
 interpolation proceeds as follows:
@@ -686,7 +686,7 @@ _A_^2^_A_^1^_A_^0^1, instead of _A_^2^_A_^1^_A_^0^0.
 ==== Hard transition flag
 
 The bilinear interpolation scheme of PVRTC1 usually works well as most
-areas of natural image textures are reasonably `continuous'.
+areas of natural image textures are reasonably '`continuous`'.
 However at the boundaries of non-tiling textures, around sub-textures in
 texture atlases, or in some areas of hand-drawn graphics, this assumption
 can break down.
@@ -730,11 +730,11 @@ pixel in the subregion are evaluated, as summarized in the table below.
 | 1 | 1 | Local palette
 |====
 
-In `standard bilinear' the modulation behaves as described for PVRTC1 4bpp.
+In '`standard bilinear`' the modulation behaves as described for PVRTC1 4bpp.
 
-In `punch-through alpha', the modulation behaves in almost the same manner
+In '`punch-through alpha`', the modulation behaves in almost the same manner
 as the equivalent mode as for PVRTC1 4bpp except that for texels marked
-as `punch-through'; i.e. using the 2-bit encoding 0b10, the output texel is
+as '`punch-through`'; i.e. using the 2-bit encoding 0b10, the output texel is
 set to transparent black, which may be better suited to pre-multiplied
 texture formats.
 
