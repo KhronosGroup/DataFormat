@@ -75,10 +75,10 @@ color contains a bit to describe whether it contains alpha data.
 .Texel Data format for PVRTC1 4bpp compressed texture formats
 [width="97%",cols="32*^"]
 |====
-32+| *~Bits 64..32: Color data and flags~*
+32+| *~Bits{sp}63..32:{sp}Color{sp}data{sp}and{sp}flags~*
 | ~63~ | ~62~ | ~61~ | ~60~ | ~59~ | ~58~ | ~57~ | ~56~ | ~55~ | ~54~ | ~53~ | ~52~ | ~51~ | ~50~ | ~49~ | ~48~ | ~47~ | ~46~ | ~45~ | ~44~ | ~43~ | ~42~ | ~41~ | ~40~ | ~39~ | ~38~ | ~37~ | ~36~ | ~35~ | ~34~ | ~33~ | ~32~
 16+| *Color B* 15+| *Color A* | _M_
-32+| *~Bits 31..0: Modulation data bits [1..0] for pixel offset (_x_, _y_)~*
+32+| *~Bits{sp}31..0:{sp}Modulation{sp}data{sp}bits{sp}[1..0]{sp}for{sp}pixel{sp}offset{sp}(_x_,{sp}_y_)~*
 | ~31~ | ~30~ | ~29~ | ~28~ | ~27~ | ~26~ | ~25~ | ~24~ | ~23~ | ~22~ | ~21~ | ~20~ | ~19~ | ~18~ | ~17~ | ~16~ | ~15~ | ~14~ | ~13~ | ~12~ | ~11~ | ~10~ | ~9~ | ~8~ | ~7~ | ~6~ | ~5~ | ~4~ | ~3~ | ~2~ | ~1~ | ~0~
 2+| 3,3 2+| 2,3 2+| 1,3 2+| 0,3 2+| 3,2 2+| 2,2 2+| 1,2 2+| 0,2 2+| 3,1 2+| 2,1 2+| 1,1 2+| 0,1 2+| 3,0 2+| 2,0 2+| 1,0 2+| 0,0
 |====
@@ -306,16 +306,16 @@ The exact data layout of each color is described below:
 .Data layout of color segments in a PVRTC1 word
 [cols="^,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1",width="55%"]
 |====
-16+s| ~*Color B* -- opaque color mode (opacity flag _Op_ = 1)~
+16+s| ~*Color{sp}B*{sp}--{sp}opaque{sp}color{sp}mode{sp}(opacity{sp}flag{sp}_Op_{sp}={sp}1)~
 | ~63~ | ~62~ | ~61~ | ~60~ | ~59~ | ~58~ | ~57~ | ~56~ | ~55~ | ~54~ | ~53~ | ~52~ | ~51~ | ~50~ | ~49~ | ~48~
 | 1 5+| Red 5+| Green 5+| Blue
-16+s| ~*Color B* -- translucent color mode (opacity flag _Op_ = 0)~
+16+s| ~*Color{sp}B*{sp}--{sp}translucent{sp}color{sp}mode{sp}(opacity{sp}flag{sp}_Op_{sp}={sp}0)~
 | ~63~ | ~62~ | ~61~ | ~60~ | ~59~ | ~58~ | ~57~ | ~56~ | ~55~ | ~54~ | ~53~ | ~52~ | ~51~ | ~50~ | ~49~ | ~48~
 | 0 3+| Alpha 4+| Red 4+| Green 4+| Blue
-16+s| ~*Color A* -- opaque color mode (opacity flag _Op_ = 1)~
+16+s| ~*Color{sp}A*{sp}--{sp}opaque{sp}color{sp}mode{sp}(opacity{sp}flag{sp}_Op_{sp}={sp}1)~
 | ~47~ | ~46~ | ~45~ | ~44~ | ~43~ | ~42~ | ~41~ | ~40~ | ~39~ | ~38~ | ~37~ | ~36~ | ~35~ | ~34~ | ~33~ | ~32~
 | 1 5+| Red 5+| Green 4+| Blue | _M_
-16+s| ~*Color A* -- translucent color mode (opacity flag _Op_ = 0)~
+16+s| ~*Color{sp}A*{sp}--{sp}translucent{sp}color{sp}mode{sp}(opacity{sp}flag{sp}_Op_{sp}={sp}0)~
 | ~47~ | ~46~ | ~45~ | ~44~ | ~43~ | ~42~ | ~41~ | ~40~ | ~39~ | ~38~ | ~37~ | ~36~ | ~35~ | ~34~ | ~33~ | ~32~
 | 0 3+| Alpha 4+| Red 4+| Green 3+| Blue | _M_
 |====
@@ -559,15 +559,15 @@ affect the layout:
 .Texel Data format for PVRTC1 2bpp compressed texture formats
 [width="97%",cols="32*^"]
 |====
-32+| *~Bits 64..32: Color data and flags~*
+32+|*~Bits{sp}63..32:{sp}Color{sp}data{sp}and{sp}flags~*
 32+| _Identical to PVRTC1 4bpp_
-32+| *~Bits 31..0: Modulation data: direct encoding, 1 bit per pixel (modulation flag~* ~_M_~ *~= 0) for pixel offset (_x_, _y_)~*
+32+|*~Bits{sp}31..0:{sp}Modulation{sp}data:{sp}direct{sp}encoding,{sp}1{sp}bit{sp}per{sp}pixel{sp}(modulation{sp}flag~*{sp}~_M_~{sp}*~={sp}0){sp}for{sp}pixel{sp}offset{sp}(_x_,{sp}_y_)~*
 | ~31~ | ~30~ | ~29~ | ~28~ | ~27~ | ~26~ | ~25~ | ~24~ | ~23~ | ~22~ | ~21~ | ~20~ | ~19~ | ~18~ | ~17~ | ~16~ | ~15~ | ~14~ | ~13~ | ~12~ | ~11~ | ~10~ | ~9~ | ~8~ | ~7~ | ~6~ | ~5~ | ~4~ | ~3~ | ~2~ | ~1~ | ~0~
 | 7,3 | 6,3 | 5,3 | 4,3 | 3,3 | 2,3 | 1,3 | 0,3 | 7,2 | 6,2 | 5,2 | 4,2 | 3,2 | 2,2 | 1,2 | 0,2 | 7,1 | 6,1 | 5,1 | 4,1 | 3,1 | 2,1 | 1,1 | 0,1 | 7,0 | 6,0 | 5,0 | 4,0 | 3,0 | 2,0 | 1,0 | 0,0
-32+| *~Bits 31..0: Modulation data, checkerboard-interpolated encoding, samples for pixel offset (_x_, _y_), bits[1..0] (modulation flag~* ~_M_~ *~= 1, bit 0 flag = 0)~*
+32+| *~Bits{sp}31..0:{sp}Modulation{sp}data,{sp}checkerboard-interpolated{sp}encoding,{sp}samples{sp}for{sp}pixel{sp}offset{sp}(_x_,{sp}_y_),{sp}bits[1..0]{sp}(modulation{sp}flag~*{sp}~_M_~{sp}*~={sp}1,{sp}bit{sp}0{sp}flag{sp}={sp}0)~*
 | ~31~ | ~30~ | ~29~ | ~28~ | ~27~ | ~26~ | ~25~ | ~24~ | ~23~ | ~22~ | ~21~ | ~20~ | ~19~ | ~18~ | ~17~ | ~16~ | ~15~ | ~14~ | ~13~ | ~12~ | ~11~ | ~10~ | ~9~ | ~8~ | ~7~ | ~6~ | ~5~ | ~4~ | ~3~ | ~2~ | ~1~ | ~0~
 2+| 7,3 2+| 5,3 2+| 3,3 2+| 1,3 2+| 6,2 2+| 4,2 2+| 2,2 2+| 0,2 2+| 7,1 2+| 5,1 2+| 3,1 2+| 1,1 2+| 6,0 2+| 4,0 2+| 2,0 | 0,0 | 0
-32+| *~Bits 31..0: Modulation data, horizontally- or vertically-interpolated encoding, samples for pixel offset (_x_, _y_) (modulation flag~* ~_M_~ *~= 1, bit 0 flag = 1)~*
+32+| *~Bits{sp}31..0:{sp}Modulation{sp}data,{sp}horizontally-{sp}or{sp}vertically-interpolated{sp}encoding,{sp}samples{sp}for{sp}pixel{sp}offset{sp}(_x_,{sp}_y_){sp}(modulation{sp}flag~*{sp}~_M_~{sp}*~={sp}1,{sp}bit{sp}0{sp}flag{sp}={sp}1)~*
 | ~31~ | ~30~ | ~29~ | ~28~ | ~27~ | ~26~ | ~25~ | ~24~ | ~23~ | ~22~ | ~21~ | ~20~ | ~19~ | ~18~ | ~17~ | ~16~ | ~15~ | ~14~ | ~13~ | ~12~ | ~11~ | ~10~ | ~9~ | ~8~ | ~7~ | ~6~ | ~5~ | ~4~ | ~3~ | ~2~ | ~1~ | ~0~
 2+| 7,3 2+| 5,3 2+| 3,3 2+| 1,3 2+| 6,2 | 4,2 | _F_ 2+| 2,2 2+| 0,2 2+| 7,1 2+| 5,1 2+| 3,1 2+| 1,1 2+| 6,0 2+| 4,0 2+| 2,0 | 0,0 | 1
 |====
@@ -650,10 +650,10 @@ discontinuities, or diverse color distributions.
 .Texel Data format for PVRTC2 4bpp compressed texture formats
 [width="97%",cols="32*^"]
 |====
-32+| *~Bits 64..32: Color data and flags~*
+32+| *~Bits{sp}63..32:{sp}Color{sp}data{sp}and{sp}flags~*
 | ~63~ | ~62~ | ~61~ | ~60~ | ~59~ | ~58~ | ~57~ | ~56~ | ~55~ | ~54~ | ~53~ | ~52~ | ~51~ | ~50~ | ~49~ | ~48~ | ~47~ | ~46~ | ~45~ | ~44~ | ~43~ | ~42~ | ~41~ | ~40~ | ~39~ | ~38~ | ~37~ | ~36~ | ~35~ | ~34~ | ~33~ | ~32~
 | _Op_ 15+| *Color B* | _H_ 14+| *Color A* | _M_
-32+| *~Bits 31..0: Modulation data bits [1..0] for pixel offset (_x_, _y_) -- identical to PVRTC1 4bpp~*
+32+| *~Bits{sp}31..0:{sp}Modulation{sp}data{sp}bits{sp}[1..0]{sp}for{sp}pixel{sp}offset{sp}(_x_,{sp}_y_){sp}--{sp}identical{sp}to{sp}PVRTC1{sp}4bpp~*
 | ~31~ | ~30~ | ~29~ | ~28~ | ~27~ | ~26~ | ~25~ | ~24~ | ~23~ | ~22~ | ~21~ | ~20~ | ~19~ | ~18~ | ~17~ | ~16~ | ~15~ | ~14~ | ~13~ | ~12~ | ~11~ | ~10~ | ~9~ | ~8~ | ~7~ | ~6~ | ~5~ | ~4~ | ~3~ | ~2~ | ~1~ | ~0~
 2+| 3,3 2+| 2,3 2+| 1,3 2+| 0,3 2+| 3,2 2+| 2,2 2+| 1,2 2+| 0,2 2+| 3,1 2+| 2,1 2+| 1,1 2+| 0,1 2+| 3,0 2+| 2,0 2+| 1,0 2+| 0,0
 |====
@@ -661,16 +661,16 @@ discontinuities, or diverse color distributions.
 .Data layout of color segments in a PVRTC2 word
 [cols="^,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1,^1",width="55%"]
 |====
-16+s| ~*Color B* -- opaque color mode (opacity flag _Op_ = 1)~
+16+s| ~*Color{sp}B*{sp}--{sp}opaque{sp}color{sp}mode{sp}(opacity{sp}flag{sp}_Op_{sp}={sp}1)~
 | ~63~ | ~62~ | ~61~ | ~60~ | ~59~ | ~58~ | ~57~ | ~56~ | ~55~ | ~54~ | ~53~ | ~52~ | ~51~ | ~50~ | ~49~ | ~48~
 | 1 5+| Red 5+| Green 5+| Blue
-16+s| ~*Color B* -- translucent color mode (opacity flag _Op_ = 0)~
+16+s| ~*Color{sp}B*{sp}--{sp}translucent{sp}color{sp}mode{sp}(opacity{sp}flag{sp}_Op_{sp}={sp}0)~
 | ~63~ | ~62~ | ~61~ | ~60~ | ~59~ | ~58~ | ~57~ | ~56~ | ~55~ | ~54~ | ~53~ | ~52~ | ~51~ | ~50~ | ~49~ | ~48~
 | 0 3+| Alpha 4+| Red 4+| Green 4+| Blue
-16+s| ~*Color A* -- opaque color mode (opacity flag _Op_ = 1)~
+16+s| ~*Color{sp}A*{sp}--{sp}opaque{sp}color{sp}mode{sp}(opacity{sp}flag{sp}_Op_{sp}={sp}1)~
 | ~47~ | ~46~ | ~45~ | ~44~ | ~43~ | ~42~ | ~41~ | ~40~ | ~39~ | ~38~ | ~37~ | ~36~ | ~35~ | ~34~ | ~33~ | ~32~
 | _H_ 5+| Red 5+| Green 4+| Blue | _M_
-16+s| ~*Color A* -- translucent color mode (opacity flag _Op_ = 0)~
+16+s| ~*Color{sp}A*{sp}--{sp}translucent{sp}color{sp}mode{sp}(opacity{sp}flag{sp}_Op_{sp}={sp}0)~
 | ~47~ | ~46~ | ~45~ | ~44~ | ~43~ | ~42~ | ~41~ | ~40~ | ~39~ | ~38~ | ~37~ | ~36~ | ~35~ | ~34~ | ~33~ | ~32~
 | _H_ 3+| Alpha 4+| Red 4+| Green 3+| Blue | _M_
 |====
