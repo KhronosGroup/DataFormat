@@ -17,8 +17,8 @@ _RGB ETC2_ is a format for compressing _RGB_ data. It
 is a superset of the older ETC1
 format. This means that an older ETC1 texture can be decoded using an
 ETC2-compliant decoder. The main difference is that the
-newer version contains three new modes; the `T-mode' and the `H-mode'
-which are good for sharp chrominance blocks and the `Planar' mode
+newer version contains three new modes; the '`T-mode`' and the '`H-mode`'
+which are good for sharp chrominance blocks and the '`Planar`' mode
 which is good for smooth blocks.
 
 _RGB ETC2 with sRGB encoding_ is the same as linear RGB ETC2 with the
@@ -99,7 +99,7 @@ _d_~3~ _h_~3~ _l_~3~ _p_~3~ _d_~4~ _h_~4~ _l_~4~ _p_~4~.
 
 [[ETC28x8]]
 .Pixel layout for an 8×8 texture using four ETC2 compressed blocks
-image::{images}/ETCletter8x8.svg[width="{svgpdf@pdf:218pt:327}",align="center"]
+image::{images}/ETCletter8x8.svg[width="327",pdfwidth="218pt",align="center"]
 
 Note how pixel _a_~3~ in the third block is adjacent to pixel _d_~1~ in the first block.
 
@@ -159,7 +159,7 @@ a three-channel 4{times}4 pixel block as shown in
 
 [[Figure-etc2-pixellayout]]
 .Pixel layout for an ETC2 compressed block
-image::{images}/ETCletterdirections.svg[width="{svgpdf@pdf:115pt:173}",align="center"]
+image::{images}/ETCletterdirections.svg[width="173",pdfwidth="115pt",align="center"]
 
 [[Table-etc2-dataformat]]
 .Texel Data format for ETC2 compressed texture formats
@@ -168,22 +168,22 @@ image::{images}/ETCletterdirections.svg[width="{svgpdf@pdf:115pt:173}",align="ce
 32+| [[ETC2ModeSelection]]{nbsp} *a) Location of bits for mode selection*
 ^| ~63~ ^| ~62~ ^| ~61~ ^| ~60~ ^| ~59~ ^| ~58~ ^| ~57~ ^| ~56~ ^| ~55~ ^| ~54~ ^| ~53~ ^| ~52~ ^| ~51~ ^| ~50~ ^| ~49~ ^| ~48~ ^| ~47~ ^| ~46~ ^| ~45~ ^| ~44~ ^| ~43~ ^| ~42~ ^| ~41~ ^| ~40~ ^| ~39~ ^| ~38~ ^| ~37~ ^| ~36~ ^| ~35~ ^| ~34~ ^| ~33~ ^| ~32~
 5+^| _R_ 3+^| _R_~d~ 5+^| _G_ 3+^| _G_~d~ 5+^| _B_ 3+^| _B_~d~ 6+^| ...... ^| _D_ ^| .
-32+| [[ETC2IndividualLayout]]{nbsp} *b) Bit layout for bits 63 through 32 for `individual' mode*
+32+| [[ETC2IndividualLayout]]{nbsp} *b) Bit layout for bits 63 through 32 for '`individual`' mode*
 ^| ~63~ ^| ~62~ ^| ~61~ ^| ~60~ ^| ~59~ ^| ~58~ ^| ~57~ ^| ~56~ ^| ~55~ ^| ~54~ ^| ~53~ ^| ~52~ ^| ~51~ ^| ~50~ ^| ~49~ ^| ~48~ ^| ~47~ ^| ~46~ ^| ~45~ ^| ~44~ ^| ~43~ ^| ~42~ ^| ~41~ ^| ~40~ ^| ~39~ ^| ~38~ ^| ~37~ ^| ~36~ ^| ~35~ ^| ~34~ ^| ~33~ ^| ~32~
 4+^| _R_ 4+^| _R_~2~ 4+^| _G_ 4+^| _G_~2~ 4+^| _B_ 4+^| _B_~2~ 3+^| _table_~1~ 3+^| _table_~2~ ^| 0 ^| _F~B~_
-32+| [[ETC2DifferentialLayout]]{nbsp} *c) Bit layout for bits 63 through 32 for `differential' mode*
+32+| [[ETC2DifferentialLayout]]{nbsp} *c) Bit layout for bits 63 through 32 for '`differential`' mode*
 ^| ~63~ ^| ~62~ ^| ~61~ ^| ~60~ ^| ~59~ ^| ~58~ ^| ~57~ ^| ~56~ ^| ~55~ ^| ~54~ ^| ~53~ ^| ~52~ ^| ~51~ ^| ~50~ ^| ~49~ ^| ~48~ ^| ~47~ ^| ~46~ ^| ~45~ ^| ~44~ ^| ~43~ ^| ~42~ ^| ~41~ ^| ~40~ ^| ~39~ ^| ~38~ ^| ~37~ ^| ~36~ ^| ~35~ ^| ~34~ ^| ~33~ ^| ~32~
 5+^| _R_ 3+^| _R_~d~ 5+^| _G_ 3+^| _G_~d~ 5+^| _B_ 3+^| _B_~d~ 3+^| _table_~1~ 3+^| _table_~2~ ^| 1 ^| _F~B~_
-32+| [[ETC2TLayout]]{nbsp} *d) Bit layout for bits 63 through 32 for `T' mode*
+32+| [[ETC2TLayout]]{nbsp} *d) Bit layout for bits 63 through 32 for '`T`' mode*
 ^| ~63~ ^| ~62~ ^| ~61~ ^| ~60~ ^| ~59~ ^| ~58~ ^| ~57~ ^| ~56~ ^| ~55~ ^| ~54~ ^| ~53~ ^| ~52~ ^| ~51~ ^| ~50~ ^| ~49~ ^| ~48~ ^| ~47~ ^| ~46~ ^| ~45~ ^| ~44~ ^| ~43~ ^| ~42~ ^| ~41~ ^| ~40~ ^| ~39~ ^| ~38~ ^| ~37~ ^| ~36~ ^| ~35~ ^| ~34~ ^| ~33~ ^| ~32~
 3+^| ... 2+^| _R_^3..2^ ^| . 2+^| _R_^1..0^ 4+^| _G_ 4+^| _B_ 4+^| _R_~2~ 4+^| _G_~2~ 4+^| _B_~2~ 2+^| _d_~a~ ^| 1 ^| _d_~b~
-32+| [[ETC2HLayout]]{nbsp} *e) Bit layout for bits 63 through 32 for `H' mode*
+32+| [[ETC2HLayout]]{nbsp} *e) Bit layout for bits 63 through 32 for '`H`' mode*
 ^| ~63~ ^| ~62~ ^| ~61~ ^| ~60~ ^| ~59~ ^| ~58~ ^| ~57~ ^| ~56~ ^| ~55~ ^| ~54~ ^| ~53~ ^| ~52~ ^| ~51~ ^| ~50~ ^| ~49~ ^| ~48~ ^| ~47~ ^| ~46~ ^| ~45~ ^| ~44~ ^| ~43~ ^| ~42~ ^| ~41~ ^| ~40~ ^| ~39~ ^| ~38~ ^| ~37~ ^| ~36~ ^| ~35~ ^| ~34~ ^| ~33~ ^| ~32~
 ^| . 4+^| _R_ 3+^| _G_^3..1^ 3+^| ... ^| _G_^0^ ^| _B_^3^ ^| . 3+^| _B_^2..0^ 4+^| _R_~2~ 4+^| _G_~2~ 4+^| _B_~2~ ^| _d~a~_ ^| 1 ^| _d~b~_
-32+| [[ETC2LowBits]]{nbsp} *f) Bit layout for bits 31 through 0 for `individual', `differential', `T' and `H' modes*
+32+| [[ETC2LowBits]]{nbsp} *f) Bit layout for bits 31 through 0 for '`individual`', '`differential`', '`T`' and '`H`' modes*
 ^| ~31~ ^| ~30~ ^| ~29~ ^| ~28~ ^| ~27~ ^| ~26~ ^| ~25~ ^| ~24~ ^| ~23~ ^| ~22~ ^| ~21~ ^| ~20~ ^| ~19~ ^| ~18~ ^| ~17~ ^| ~16~ ^| ~15~ ^| ~14~ ^| ~13~ ^| ~12~ ^| ~11~ ^| ~10~ ^| ~9~ ^| ~8~ ^| ~7~ ^| ~6~ ^| ~5~ ^| ~4~ ^| ~3~ ^| ~2~ ^| ~1~ ^| ~0~
 ^| _p_^1^ ^| _o_^1^ ^| _n_^1^ ^| _m_^1^ ^| _l_^1^ ^| _k_^1^ ^| _j_^1^ ^| _i_^1^ ^| _h_^1^ ^| _g_^1^ ^| _f_^1^ ^| _e_^1^ ^| _d_^1^ ^| _c_^1^ ^| _b_^1^ ^| _a_^1^ ^| _p_^0^ ^| _o_^0^ ^| _n_^0^ ^| _m_^0^ ^| _l_^0^ ^| _k_^0^ ^| _j_^0^ ^| _i_^0^ ^| _h_^0^ ^| _g_^0^ ^| _f_^0^ ^| _e_^0^ ^| _d_^0^ ^| _c_^0^ ^| _b_^0^ ^| _a_^0^
-32+| [[ETC2Planar]]{nbsp} *g) Bit layout for bits 63 through 0 for `planar' mode*
+32+| [[ETC2Planar]]{nbsp} *g) Bit layout for bits 63 through 0 for '`planar`' mode*
 ^| ~63~ ^| ~62~ ^| ~61~ ^| ~60~ ^| ~59~ ^| ~58~ ^| ~57~ ^| ~56~ ^| ~55~ ^| ~54~ ^| ~53~ ^| ~52~ ^| ~51~ ^| ~50~ ^| ~49~ ^| ~48~ ^| ~47~ ^| ~46~ ^| ~45~ ^| ~44~ ^| ~43~ ^| ~42~ ^| ~41~ ^| ~40~ ^| ~39~ ^| ~38~ ^| ~37~ ^| ~36~ ^| ~35~ ^| ~34~ ^| ~33~ ^| ~32~
 ^| . 6+^| _R_ ^| _G_^6^ ^| . 6+^| _G_^5..0^ ^| _B_^5^ 3+^| ... 2+^| _B_^4..3^ ^| . 3+^| _B_^2..0^ 5+^| _R_~h~^5..1^ ^| 1 ^| _R~h~_^0^
 ^| ~31~ ^| ~30~ ^| ~29~ ^| ~28~ ^| ~27~ ^| ~26~ ^| ~25~ ^| ~24~ ^| ~23~ ^| ~22~ ^| ~21~ ^| ~20~ ^| ~19~ ^| ~18~ ^| ~17~ ^| ~16~ ^| ~15~ ^| ~14~ ^| ~13~ ^| ~12~ ^| ~11~ ^| ~10~ ^| ~9~ ^| ~8~ ^| ~7~ ^| ~6~ ^| ~5~ ^| ~4~ ^| ~3~ ^| ~2~ ^| ~1~ ^| ~0~
@@ -192,25 +192,25 @@ image::{images}/ETCletterdirections.svg[width="{svgpdf@pdf:115pt:173}",align="ce
 
 <<<
 
-The blocks are compressed using one of five different `modes'.
+The blocks are compressed using one of five different '`modes`'.
 <<ETC2ModeSelection,Section a>> of <<Table-etc2-dataformat>> shows the
 bits used for determining the mode used in a given block.
-First, if the `differential bit' marked _D_ is set to 0, the `individual'
+First, if the '`differential bit`' marked _D_ is set to 0, the '`individual`'
 mode is used. Otherwise, the three 5-bit values _R_, _G_ and _B_, and the three
 3-bit values _R_~d~, _G_~d~ and _B_~d~ are examined.
 _R_, _G_ and _B_ are treated as integers between 0 and 31 and _R_~d~, _G_~d~ and
 _B_~d~ as two's-complement integers between -4 and +3.
 First, _R_ and _R_~d~ are added, and if the sum is not within the interval
-[0..31], the `T' mode is selected.
+[0..31], the '`T`' mode is selected.
 Otherwise, if the sum of _G_ and _G_~d~ is outside the interval [0..31],
-the `H' mode is selected.
+the '`H`' mode is selected.
 Otherwise, if the sum of _B_ and _B_~d~ is outside of the interval [0..31],
-the `planar' mode is selected.
+the '`planar`' mode is selected.
 Finally, if the _D_ bit is set to 1 and all of the aforementioned sums
-lie between 0 and 31, the `differential' mode is selected.
+lie between 0 and 31, the '`differential`' mode is selected.
 
-The layout of the bits used to decode the `individual' and
-`differential' modes are shown in
+The layout of the bits used to decode the '`individual`' and
+'`differential`' modes are shown in
 <<ETC2IndividualLayout,section b>> and <<ETC2DifferentialLayout,section c>>
 of <<Table-etc2-dataformat>>, respectively.
 Both of these modes share several characteristics.
@@ -227,13 +227,13 @@ they are stored is different in the two modes:
 
 [[Table-etc2-sidebyside]]
 .Two 2{times}4-pixel ETC2 subblocks side-by-side
-image::{images}/ETC2x4.svg[width="{svgpdf@pdf:142pt:213}",align="center"]
+image::{images}/ETC2x4.svg[width="213",pdfwidth="142pt",align="center"]
 
 [[Table-etc2-ontop]]
 .Two 4{times}2-pixel ETC2 subblocks on top of each other
-image::{images}/ETC4x2.svg[width="{svgpdf@pdf:142pt:213}",align="center"]
+image::{images}/ETC4x2.svg[width="213",pdfwidth="142pt",align="center"]
 
-In the `individual' mode, following the layout shown in
+In the '`individual`' mode, following the layout shown in
 <<ETC2IndividualLayout,section b>> of <<Table-etc2-dataformat>>, the
 _base color_ for subblock 1 is derived from the codewords _R_ (bits 63..60),
 _G_ (bits 55..52) and _B_ (bits 47..44).
@@ -258,7 +258,7 @@ In summary, the _base colors_ for the subblocks in the individual mode are:
 
 <<<
 
-In the `differential' mode, following the layout shown in
+In the '`differential`' mode, following the layout shown in
 <<ETC2DifferentialLayout,section c>> of <<Table-etc2-dataformat>>, the
 _base color_ for subblock 1 is derived from the five-bit codewords _R_, _G_ and _B_.
 These five-bit codewords are extended to eight bits by replicating the top
@@ -283,7 +283,7 @@ eight bits to 11000110b{nbsp}={nbsp}198.
 Likewise, if _G_{nbsp}={nbsp}4, _G_~d~{nbsp}={nbsp}2, _B_{nbsp}={nbsp}3 and
 _B_~d~{nbsp}={nbsp}0, the _base color_ of subblock 2 will be
 _RGB{nbsp}_={nbsp}198,{nbsp}49,{nbsp}24.
-In summary, the _base colors_ for the subblocks in the `differential' mode
+In summary, the _base colors_ for the subblocks in the '`differential`' mode
 are:
 
 [latexmath]
@@ -296,10 +296,10 @@ are:
 
 Note that these additions will not under- or overflow, or one of the
 alternative decompression modes would have been chosen instead of the
-`differential' mode.
+'`differential`' mode.
 
 After obtaining the _base color_, the operations are the same for the
-two modes `individual' and `differential'. First a table is chosen
+two modes '`individual`' and '`differential`'. First a table is chosen
 using the _table codewords_: For subblock 1, _table codeword 1_ is used
 (bits 39..37), and for subblock 2, _table codeword 2_ is used (bits
 36..34), see <<ETC2IndividualLayout,section b>> or <<ETC2DifferentialLayout,section c>>
@@ -311,7 +311,7 @@ Note that the values in <<Table-etc2-modifiers>> are valid for all
 textures and can therefore be hardcoded into the decompression unit.
 
 [[Table-etc2-modifiers]]
-.ETC2 intensity modifier sets for `individual' and `differential' modes
+.ETC2 intensity modifier sets for '`individual`' and '`differential`' modes
 [cols="2,1,1,1,1",width="45%"]
 |====
 ^| *_Table codeword_* 4+^.^| Modifier table
@@ -360,9 +360,9 @@ These values are then clamped to [0..255], resulting in the color
 [NOTE]
 ====
 [[etc2-individual-example]]
-<<Figure-etc2-individual>> shows an example `individual mode' ETC2 block.
+<<Figure-etc2-individual>> shows an example '`individual mode`' ETC2 block.
 The two _base colors_ are shown as circles, and _modifiers_ are applied
-to each channel to give the `paint colors' selectable by each _pixel index_,
+to each channel to give the '`paint colors`' selectable by each _pixel index_,
 shown as small diamonds.
 Since the same _modifier_ is applied to each channel, each _paint color_
 for a subblock falls on a line (shown dashed) parallel to the grayscale
@@ -370,8 +370,8 @@ for a subblock falls on a line (shown dashed) parallel to the grayscale
 channels are modified by clamping to the range [0..255].
 
 [[Figure-etc2-individual]]
-.ETC2 `individual' mode
-image::{images}/ETC1Ind.svg[width="{svgpdf@pdf:190.5pt:382.5}",align="center"]
+.ETC2 '`individual`' mode
+image::{images}/ETC1Ind.svg[width="382.5",pdfwidth="190.5pt",align="center"]
 
 In this example, one _base color_ is encoded as the 4-bit triple
 (4,{nbsp}11,{nbsp}9), which is expanded by _extend4to8bits_ to
@@ -379,7 +379,7 @@ In this example, one _base color_ is encoded as the 4-bit triple
 Modifier table 4 [-60,{nbsp}-18,{nbsp}18,{nbsp}60] is selected for this subblock,
 giving the following _paint colors_:
 
-[options="header",width="25%",cols="2,1,1,1"]
+[options="header",width="30%",cols="2,1,1,1"]
 |====
 ^| Modifier ^| _R_ ^| _G_ ^| _B_
 ^| -60 {nbsp} >|   8 {nbsp} >| 127 {nbsp} >|  93 {nbsp}
@@ -394,7 +394,7 @@ The other _base color_ is encoded as the 4-bit triple
 Modifier table 0 [-8,{nbsp}-2,{nbsp}2,{nbsp}8] is selected for this
 subblock, giving the following _paint colors_ for the subblock:
 
-[options="header",width="25%",cols="2,1,1,1"]
+[options="header",width="30%",cols="2,1,1,1"]
 |====
 ^| Modifier ^| _R_ ^| _G_ ^| _B_
 ^| -8 >| 230 {nbsp} >| 43 {nbsp} >| 128 {nbsp}
@@ -406,7 +406,7 @@ subblock, giving the following _paint colors_ for the subblock:
 In this example, none of the _paint colors_ are modified by the process of
 clipping the channels to the range [0..255].
 Since there is no difference in the way the _base colors_ are encoded
-in `individual mode', either _base color_ could correspond to either
+in '`individual mode`', either _base color_ could correspond to either
 subblock.
 
 ====
@@ -414,11 +414,11 @@ subblock.
 [NOTE]
 ====
 [[etc2-differential-example]]
-<<Figure-etc2-differential>> shows an example `differential mode' ETC2 block.
+<<Figure-etc2-differential>> shows an example '`differential mode`' ETC2 block.
 The two _base colors_ are shown as circles; an arrow shows the _base color_
 of the second subblock (the upper left circle) derived from the first
 subblock's _base color_ (lower right circle).
-_Modifiers_ to the _base colors_ give `paint colors' selectable by each
+_Modifiers_ to the _base colors_ give '`paint colors`' selectable by each
 _pixel index_, shown as small diamonds.
 Since the same _modifier_ is applied to each channel, each _paint color_
 for a subblock falls on a line (shown dashed) parallel to the grayscale
@@ -426,14 +426,14 @@ for a subblock falls on a line (shown dashed) parallel to the grayscale
 modified by clamping to [0..255].
 
 [[Figure-etc2-differential]]
-.ETC2 `differential' mode
-image::{images}/ETC1Diff.svg[width="{svgpdf@pdf:190.5pt:382.5}",align="center"]
+.ETC2 '`differential`' mode
+image::{images}/ETC1Diff.svg[width="382.5",pdfwidth="190.5pt",align="center"]
 
 Here the first subblock's _base color_ is encoded as the 5-bit triple
 (29,{nbsp}26,{nbsp}8), and expanded by _extend5to8bits_ to
 (239,{nbsp}214,{nbsp}66).
-Note that not every color representable in `individual mode', exists
-in `differential mode', or vice-versa.
+Note that not every color representable in '`individual mode`', exists
+in '`differential mode`', or vice-versa.
 
 {nbsp}
 
@@ -443,8 +443,8 @@ _base color_ of subblock 1 (29,{nbsp}26,{nbsp}8) plus a
 for a new _base color_ of (25,{nbsp}23,{nbsp}11) - expanded by
 _extend5to8bits_ to (206,{nbsp}189,{nbsp}90).
 The offset cannot exceed the range [0..31] (expanded to [0..255]):
-this would select the `T', `H' or `planar' modes.
-For `differential mode', the _base colors_ must be similar in each
+this would select the '`T`', '`H`' or '`planar`' modes.
+For '`differential mode`', the _base colors_ must be similar in each
 channel.
 The two's complement offset gives an asymmetry: we could not swap the
 subblocks of this example, since a _R_~d~ offset of {plus}4 is unrepresentable.
@@ -454,7 +454,7 @@ subblocks of this example, since a _R_~d~ offset of {plus}4 is unrepresentable.
 In this example, modifier table 2 [-29,{nbsp}-9,{nbsp}9,{nbsp}29] is
 applied to subblock 1's _base color_ of (239,{nbsp}214,{nbsp}66):
 
-[options="header",width="25%",cols="2,1,1,1"]
+[options="header",width="30%",cols="2,1,1,1"]
 |====
 ^| Modifier ^| _R_ ^| _G_ ^| _B_
 ^| -29 >| 210 {nbsp} >| 185 {nbsp} >| 37 {nbsp}
@@ -469,7 +469,7 @@ With _modifiers_, all grays [0..255] are representable.
 Similarly, modifier table 3 [-42,{nbsp}-13,{nbsp}13,{nbsp}42] is applied to
 the _base color_ of subblock 2, (206,{nbsp}189,{nbsp}90):
 
-[options="header",width="25%",cols="2,1,1,1"]
+[options="header",width="30%",cols="2,1,1,1"]
 |====
 ^| Modifier ^| _R_ ^| _G_ ^| _B_
 ^| -42 >| 164 {nbsp} >| 147 {nbsp} >|  48 {nbsp}
@@ -482,12 +482,12 @@ the _base color_ of subblock 2, (206,{nbsp}189,{nbsp}90):
 
 <<<
 
-The `T' and `H' compression modes also share some characteristics:
+The '`T`' and '`H`' compression modes also share some characteristics:
 both use two _base colors_ stored using 4 bits per channel decoded as in
-the individual mode. Unlike the `individual' mode however, these bits
+the individual mode. Unlike the '`individual`' mode however, these bits
 are not stored sequentially, but in the layout shown in
 <<ETC2TLayout,section d>> and <<ETCHLayout,section e>> of
-<<Table-etc2-dataformat>>. To clarify, in the `T' mode, the two
+<<Table-etc2-dataformat>>. To clarify, in the '`T`' mode, the two
 colors are constructed as follows:
 
 [latexmath]
@@ -500,7 +500,7 @@ colors are constructed as follows:
 
 Here, latexmath:[\ll] denotes bit-wise left shift and latexmath:[|]
 denotes bit-wise OR.
-In the `H' mode, the two colors are constructed as follows:
+In the '`H`' mode, the two colors are constructed as follows:
 
 [latexmath]
 ++++
@@ -510,12 +510,12 @@ In the `H' mode, the two colors are constructed as follows:
 \end{align*}
 ++++
 
-Both the `T' and `H' modes have four _paint colors_ which are the
+Both the '`T`' and '`H`' modes have four _paint colors_ which are the
 colors that will be used in the decompressed block, but they are
 assigned in a different manner.
-In the `T' mode, _paint color 0_ is simply the first _base color_,
+In the '`T`' mode, _paint color 0_ is simply the first _base color_,
 and _paint color 2_ is the second _base color_.
-To obtain the other _paint colors_, a `distance' is first
+To obtain the other _paint colors_, a '`distance`' is first
 determined, which will be used to modify the luminance of one of the
 _base colors_.
 This is done by combining the values _d~a~_ and _d~b~_ shown
@@ -524,13 +524,13 @@ in <<ETC2TLayout,section d>> of <<Table-etc2-dataformat>> by
 and then using this value as an index into the small look-up table shown
 in <<Table-etc2-distancetable>>.
 For example, if _d~a~_ is 10 binary and _d~b~_ is 1 binary, the _distance index_
-is 101 binary and the selected `distance' _d_ will be 32.
-_Paint color 1_ is then equal to the second _base color_ with the `distance' _d_
+is 101 binary and the selected '`distance`' _d_ will be 32.
+_Paint color 1_ is then equal to the second _base color_ with the '`distance`' _d_
 added to each channel, and _paint color 3_ is the second _base color_ with
-the `distance' _d_ subtracted.
+the '`distance`' _d_ subtracted.
 
 [[Table-etc2-distancetable]]
-.Distance table for ETC2 `T' and `H' modes
+.Distance table for ETC2 '`T`' and '`H`' modes
 [options="header",width="25%"]
 |====
 ^.^| Distance index ^.^| Distance _d_
@@ -544,7 +544,7 @@ the `distance' _d_ subtracted.
 ^| 7 ^| 64
 |====
 
-In summary, to determine the four _paint colors_ for a `T' block:
+In summary, to determine the four _paint colors_ for a '`T`' block:
 
 [latexmath]
 ++++
@@ -561,9 +561,9 @@ In both cases, the value of each channel is clamped to within [0..255].
 [NOTE]
 ====
 
-<<Figure-etc2-T>> shows an example `T-mode' ETC2 block.
+<<Figure-etc2-T>> shows an example '`T-mode`' ETC2 block.
 The two _base colors_ are shown as circles, and _modifiers_ are applied
-to _base color 2_ to give the other two `paint colors', shown as small
+to _base color 2_ to give the other two '`paint colors`', shown as small
 diamonds.
 Since the same _modifier_ is applied to each channel, _base color 2_ and the
 two _paint colors_ derived from it fall on a line (shown dashed) parallel
@@ -571,8 +571,8 @@ to the grayscale (0,{nbsp}0,{nbsp}0) to (255,{nbsp}255,{nbsp}255) axis, unless
 channels are modified by clamping to [0..255].
 
 [[Figure-etc2-T]]
-.ETC2 `T' mode
-image::{images}/ETC2T.svg[width="{svgpdf@pdf:190.5pt:382.5}",align="center"]
+.ETC2 '`T`' mode
+image::{images}/ETC2T.svg[width="382.5",pdfwidth="190.5pt",align="center"]
 
 In this example, the first _base color_ is defined as the triple of 4-bit
 _RGB_ values (13,{nbsp}1,{nbsp}8), which is expanded by _extend4to8bits_ to
@@ -596,15 +596,15 @@ by the process of clamping them to [0..255].
 
 ====
 
-A `distance' value is computed for the `H' mode as well, but doing so
+A '`distance`' value is computed for the '`H`' mode as well, but doing so
 is slightly more complex. In order to construct the three-bit index
 into the distance table shown in <<Table-etc2-distancetable>>, _d~a~_
 and _d~b~_ shown in <<ETC2HLayout,section e>> of <<Table-etc2-dataformat>> are used as the
 most significant bit and middle bit, respectively, but the least
 significant bit is computed as (_base color 1_ value latexmath:[\geq] _base color 2_
-value), the `value' of a color for the comparison being equal to
+value), the '`value`' of a color for the comparison being equal to
 (_R_{nbsp}latexmath:[\ll]{nbsp}16){nbsp}{plus}{nbsp}(_G_{nbsp}latexmath:[\ll]{nbsp}8){nbsp}+_{nbsp}B_.
-Once the `distance' _d_ has been determined for an `H' block, the four
+Once the '`distance`' _d_ has been determined for an '`H`' block, the four
 _paint colors_ will be:
 
 [latexmath]
@@ -621,9 +621,9 @@ Again, all color components are clamped to within [0..255].
 
 [NOTE]
 ====
-<<Figure-etc2-H>> shows an example `H mode' ETC2 block.
+<<Figure-etc2-H>> shows an example '`H mode`' ETC2 block.
 The two _base colors_ are shown as circles, and _modifiers_ are applied
-to each channel to give the `paint colors' selectable by each _pixel index_,
+to each channel to give the '`paint colors`' selectable by each _pixel index_,
 shown as small diamonds.
 Since the same _modifier_ is applied to each channel, each _paint color_
 falls on a line through the _base color_ from which it is derived (shown
@@ -632,11 +632,11 @@ dashed) parallel to the grayscale (0,{nbsp}0,{nbsp}0) to
 to the range [0..255].
 
 [[Figure-etc2-H]]
-.ETC2 `H' mode
-image::{images}/ETC2H.svg[width="{svgpdf@pdf:190.5pt:382.5}",align="center"]
+.ETC2 '`H`' mode
+image::{images}/ETC2H.svg[width="382.5",pdfwidth="190.5pt",align="center"]
 
 In this example, the first _base color_ is defined as the triple of 4-bit
-_RGB_ values (13,{nbsp}1,{nbsp}8), as in the `T mode' case above.
+_RGB_ values (13,{nbsp}1,{nbsp}8), as in the '`T mode`' case above.
 This is expanded by _extend4to8bits_ to (221,{nbsp}17,{nbsp}136).
 
 {nbsp}
@@ -650,7 +650,7 @@ The block encodes a _distance index_ of 5 (this means that _base color 1_
 must be greater than _base color 2_), corresponding to a distance _d_
 of 32. This leads to the following _paint colors_:
 
-[width="50%",cols="2,1,1,1,2,1,1,1"]
+[width="60%",cols="2,1,1,1,2,1,1,1"]
 |====
 .2+^.^| *_Paint color_ id* 3+^| *_Base color_* ^| *Distance* 3+^| *_Paint color_*
 ^| *_R_* ^| *_G_* ^| *_B_* ^| *_d_* ^| *_R_* ^| *_G_* ^| *_B_*
@@ -666,9 +666,9 @@ colinear with _paint color 0_ and _base color 1_.
 
 ====
 
-Finally, in both the `T' and `H' modes, every pixel is assigned one of the four
+Finally, in both the '`T`' and '`H`' modes, every pixel is assigned one of the four
 _paint colors_ in the same way the four _modifier_ values are
-distributed in `individual' or `differential' blocks. For example, to
+distributed in '`individual`' or '`differential`' blocks. For example, to
 choose a _paint color_ for pixel _d_, an index is constructed using bit 19
 as most significant bit and bit 3 as least significant bit. Then, if a
 pixel has index 2, for example, it will be assigned _paint color 2_.
@@ -676,13 +676,13 @@ pixel has index 2, for example, it will be assigned _paint color 2_.
 <<<
 
 The final mode possible in an RGB ETC2-compressed block is the
-`planar' mode.  Here, three _base colors_ are supplied and used to form
+'`planar`' mode.  Here, three _base colors_ are supplied and used to form
 a color plane used to determine the color of the individual pixels in
 the block.
 
 All three _base colors_ are stored in _RGB_:676 format, and stored in the
 manner shown in <<ETC2Planar,section g>> of <<Table-etc2-dataformat>>.
-The two secondary colors are given the suffix `h' and `v', so that the
+The two secondary colors are given the suffix '`h`' and '`v`', so that the
 red component of the three colors are _R_, _R_~h~ and _R_~v~, for example.
 Some color channels are split into non-consecutive bit-ranges; for
 example _B_ is reconstructed using _B_^5^ as the most-significant bit,
@@ -735,18 +735,18 @@ divided by 255 for the final floating point representation.
 
 [NOTE]
 ====
-<<Figure-etc2-planar>> shows an example `planar mode' ETC2 block.
+<<Figure-etc2-planar>> shows an example '`planar mode`' ETC2 block.
 The three _base colors_ are shown as circles, and the interpolated
 values are shown as small diamonds.
 
 [[Figure-etc2-planar]]
-.ETC2 `planar' mode
-image::{images}/ETC2P.svg[width="{svgpdf@pdf:190.5pt:382.5}",align="center"]
+.ETC2 '`planar`' mode
+image::{images}/ETC2P.svg[width="382.5",pdfwidth="190.5pt",align="center"]
 
 In this example, the origin (_R_,_{nbsp}G_,_{nbsp}B_) is encoded as the 6-7-6-bit
 value (12,{nbsp}64,{nbsp}62), which is expanded to (48,{nbsp}129,{nbsp}251).
-The `horizontal' (interpolated by _x_) _base color_
-(_R_~h~,_{nbsp}G_~h~,_{nbsp}B_~h~) = (50,{nbsp}5,{nbsp}37) and `vertical'
+The '`horizontal`' (interpolated by _x_) _base color_
+(_R_~h~,_{nbsp}G_~h~,_{nbsp}B_~h~) = (50,{nbsp}5,{nbsp}37) and '`vertical`'
 (interpolated by _y_) _base color_ (_R_~v~,_{nbsp}G_~v~,_{nbsp}B_~v~) =
 (40,{nbsp}112,{nbsp}45) expand to (203,{nbsp}10,{nbsp}150) and
 (162,{nbsp}225,{nbsp}182) respectively.
@@ -858,7 +858,7 @@ This is the first term in <<Equation-etc2eac-eqn-base>>.
 <<<
 Next, we want to obtain the _modifier_. Bits 51..48 in
 <<Table-etc2eac-dataformat>> part (a) form a 4-bit index used to select
-one of 16 pre-determined `modifier tables', shown in
+one of 16 pre-determined '`modifier tables`', shown in
 <<Table-etc2eac-modifiers>>.
 
 [[Table-etc2eac-modifiers]]
@@ -1026,7 +1026,7 @@ Hence we have summed together the first two terms of the
 sum in <<Equation-r11eac-eqn-simple>>.
 
 Next, we want to obtain the _modifier_. Bits 51..48 form a 4-bit index
-used to select one of 16 pre-determined `modifier tables', shown in
+used to select one of 16 pre-determined '`modifier tables`', shown in
 <<Table-etc2eac-modifiers>>.
 For example, a _table index_ of 13{nbsp}(1101{nbsp}binary) means that we should use table
 [-1,{nbsp}-2,{nbsp}-3,{nbsp}-10,{nbsp}0,{nbsp}1,{nbsp}2,{nbsp}9].
@@ -1203,6 +1203,7 @@ information about the green component.
 Both 64-bit integers are decoded in the same way as R11 EAC described in
 <<Section-r11eac>>.
 
+[[Section-signedr11eac]]
 === Format Signed R11 EAC
 
 The number of bits to represent a 4{times}4 texel block is 64 bits
@@ -1281,7 +1282,7 @@ For example the value 65{nbsp}={nbsp}01000001 binary (or 01000001b for
 short) is shifted to 01000001000b{nbsp}={nbsp}520{nbsp}={nbsp}65{times}8.
 
 Next, we want to obtain the _modifier_. Bits 51..48 form a 4-bit index
-used to select one of 16 pre-determined `modifier tables', shown in
+used to select one of 16 pre-determined '`modifier tables`', shown in
 <<Table-etc2eac-modifiers>>. For example, a _table index_ of 13 (1101 binary) means that
 we should use table [-1,{nbsp}-2,{nbsp}-3,{nbsp}-10,{nbsp}0,{nbsp}1,{nbsp}2,{nbsp}9].
 To select which of these values we should use, we consult the
@@ -1356,7 +1357,7 @@ expanded to 0011101011001110b{nbsp}={nbsp}15054.
 A negative 11-bit value must first be made positive before bit replication, and
 then made negative again:
 
-[source]
+[source,c]
 ----
 if (result11bit >= 0) {
   result16bit = (result11bit << 5) + (result11bit >> 5);
@@ -1432,7 +1433,7 @@ unsigned version EAC_R11.
 Apart from the {plus}4, the clamping and the extension to bit sizes other than 11,
 the same decoding hardware can be shared between the two codecs.
 
-[[Section-signedr11eac-signedr11eac]]
+[[Section-signedrg11eac]]
 === Format Signed RG11 EAC
 
 The number of bits to represent a 4{times}4 texel block is 128 bits
@@ -1456,7 +1457,7 @@ of a two-channel 4{times}4 pixel block as shown in
 <<Figure-etc2-pixellayout>>, and the word _int64bit_~1~ contains
 information about the green component. Both 64-bit integers are
 decoded in the same way as signed R11 EAC described in
-<<Section-signedr11eac-signedr11eac>>.
+<<Section-signedr11eac>>.
 
 <<<
 [[RGBETC2_PUNCHTHROUGH]]
@@ -1466,7 +1467,7 @@ For RGB ETC2 with punchthrough alpha, each 64-bit word contains
 information about a four-channel 4{times}4 pixel block as shown in
 <<Figure-etc2-pixellayout>>.
 
-The blocks are compressed using one of four different `modes'.
+The blocks are compressed using one of four different '`modes`'.
 <<Table-etc2punch-dataformat>> part (a) shows the bits used for
 determining the mode used in a given block.
 
@@ -1477,19 +1478,19 @@ determining the mode used in a given block.
 32+| {nbsp} *a) Location of bits for mode selection*
 ^| ~63~ ^| ~62~ ^| ~61~ ^| ~60~ ^| ~59~ ^| ~58~ ^| ~57~ ^| ~56~ ^| ~55~ ^| ~54~ ^| ~53~ ^| ~52~ ^| ~51~ ^| ~50~ ^| ~49~ ^| ~48~ ^| ~47~ ^| ~46~ ^| ~45~ ^| ~44~ ^| ~43~ ^| ~42~ ^| ~41~ ^| ~40~ ^| ~39~ ^| ~38~ ^| ~37~ ^| ~36~ ^| ~35~ ^| ~34~ ^| ~33~ ^| ~32~
 5+^| _R_ 3+^| _R_~d~ 5+^| _G_ 3+^| _G_~d~ 5+^| _B_ 3+^| _B_~d~ 6+^| ...... ^| _Op_ ^| .
-32+| {nbsp} *b) Bit layout for bits 63 through 32 for `differential' mode*
+32+| {nbsp} *b) Bit layout for bits 63 through 32 for '`differential`' mode*
 ^| ~63~ ^| ~62~ ^| ~61~ ^| ~60~ ^| ~59~ ^| ~58~ ^| ~57~ ^| ~56~ ^| ~55~ ^| ~54~ ^| ~53~ ^| ~52~ ^| ~51~ ^| ~50~ ^| ~49~ ^| ~48~ ^| ~47~ ^| ~46~ ^| ~45~ ^| ~44~ ^| ~43~ ^| ~42~ ^| ~41~ ^| ~40~ ^| ~39~ ^| ~38~ ^| ~37~ ^| ~36~ ^| ~35~ ^| ~34~ ^| ~33~ ^| ~32~
 5+^| _R_ 3+^| _R_~d~ 5+^| _G_ 3+^| _G_~d~ 5+^| _B_ 3+^| _B_~d~ 3+^| _table_~1~ 3+^| _table_~2~ ^| _Op_ ^| _F~B~_
-32+| {nbsp} *c) Bit layout for bits 63 through 32 for `T' mode*
+32+| {nbsp} *c) Bit layout for bits 63 through 32 for '`T`' mode*
 ^| ~63~ ^| ~62~ ^| ~61~ ^| ~60~ ^| ~59~ ^| ~58~ ^| ~57~ ^| ~56~ ^| ~55~ ^| ~54~ ^| ~53~ ^| ~52~ ^| ~51~ ^| ~50~ ^| ~49~ ^| ~48~ ^| ~47~ ^| ~46~ ^| ~45~ ^| ~44~ ^| ~43~ ^| ~42~ ^| ~41~ ^| ~40~ ^| ~39~ ^| ~38~ ^| ~37~ ^| ~36~ ^| ~35~ ^| ~34~ ^| ~33~ ^| ~32~
 3+^| ... 2+^| _R_^3..2^ ^| . 2+^| _R_^1..0^ 4+^| _G_ 4+^| _B_ 4+^| _R_~2~ 4+^| _G_~2~ 4+^| _B_~2~ 2+^| _d~a~_ ^| _Op_ ^| _d~b~_
-32+| {nbsp} *d) Bit layout for bits 63 through 32 for `H' mode*
+32+| {nbsp} *d) Bit layout for bits 63 through 32 for '`H`' mode*
 ^| ~63~ ^| ~62~ ^| ~61~ ^| ~60~ ^| ~59~ ^| ~58~ ^| ~57~ ^| ~56~ ^| ~55~ ^| ~54~ ^| ~53~ ^| ~52~ ^| ~51~ ^| ~50~ ^| ~49~ ^| ~48~ ^| ~47~ ^| ~46~ ^| ~45~ ^| ~44~ ^| ~43~ ^| ~42~ ^| ~41~ ^| ~40~ ^| ~39~ ^| ~38~ ^| ~37~ ^| ~36~ ^| ~35~ ^| ~34~ ^| ~33~ ^| ~32~
 ^| . 4+^| _R_ 3+^| _G_^3..1^ 3+^| ... ^| _G_^0^ ^| _B_^3^ ^| . 3+^| _B_^2..0^ 4+^| _R_~2~ 4+^| _G_~2~ 4+^| _B_~2~ ^| _d~a~_ ^| _Op_ ^| _d~b~_
-32+| {nbsp} *e) Bit layout for bits 31 through 0 for `differential', `T' and `H' modes*
+32+| {nbsp} *e) Bit layout for bits 31 through 0 for '`differential`', '`T`' and '`H`' modes*
 ^| ~31~ ^| ~30~ ^| ~29~ ^| ~28~ ^| ~27~ ^| ~26~ ^| ~25~ ^| ~24~ ^| ~23~ ^| ~22~ ^| ~21~ ^| ~20~ ^| ~19~ ^| ~18~ ^| ~17~ ^| ~16~ ^| ~15~ ^| ~14~ ^| ~13~ ^| ~12~ ^| ~11~ ^| ~10~ ^| ~9~ ^| ~8~ ^| ~7~ ^| ~6~ ^| ~5~ ^| ~4~ ^| ~3~ ^| ~2~ ^| ~1~ ^| ~0~
 ^| _p_^1^ ^| _o_^1^ ^| _n_^1^ ^| _m_^1^ ^| _l_^1^ ^| _k_^1^ ^| _j_^1^ ^| _i_^1^ ^| _h_^1^ ^| _g_^1^ ^| _f_^1^ ^| _e_^1^ ^| _d_^1^ ^| _c_^1^ ^| _b_^1^ ^| _a_^1^ ^| _p_^0^ ^| _o_^0^ ^| _n_^0^ ^| _m_^0^ ^| _l_^0^ ^| _k_^0^ ^| _j_^0^ ^| _i_^0^ ^| _h_^0^ ^| _g_^0^ ^| _f_^0^ ^| _e_^0^ ^| _d_^0^ ^| _c_^0^ ^| _b_^0^ ^| _a_^0^
-32+| {nbsp} *f) Bit layout for bits 63 through 0 for `planar' mode*
+32+| {nbsp} *f) Bit layout for bits 63 through 0 for '`planar`' mode*
 ^| ~63~ ^| ~62~ ^| ~61~ ^| ~60~ ^| ~59~ ^| ~58~ ^| ~57~ ^| ~56~ ^| ~55~ ^| ~54~ ^| ~53~ ^| ~52~ ^| ~51~ ^| ~50~ ^| ~49~ ^| ~48~ ^| ~47~ ^| ~46~ ^| ~45~ ^| ~44~ ^| ~43~ ^| ~42~ ^| ~41~ ^| ~40~ ^| ~39~ ^| ~38~ ^| ~37~ ^| ~36~ ^| ~35~ ^| ~34~ ^| ~33~ ^| ~32~
 ^| . 6+^| _R_ ^| _G_^6^ ^| . 6+^| _G_^5..0^ ^| _B_^5^ 3+^| ... 2+^| _B_^4..3^ ^| . 3+^| _B_^2..0^ 5+^| _R_~h~^5..1^ ^| 1 ^| _R_~h~^0^
 ^| ~31~ ^| ~30~ ^| ~29~ ^| ~28~ ^| ~27~ ^| ~26~ ^| ~25~ ^| ~24~ ^| ~23~ ^| ~22~ ^| ~21~ ^| ~20~ ^| ~19~ ^| ~18~ ^| ~17~ ^| ~16~ ^| ~15~ ^| ~14~ ^| ~13~ ^| ~12~ ^| ~11~ ^| ~10~ ^| ~9~ ^| ~8~ ^| ~7~ ^| ~6~ ^| ~5~ ^| ~4~ ^| ~3~ ^| ~2~ ^| ~1~ ^| ~0~
@@ -1501,15 +1502,15 @@ three 3-bit values _R_~d~, _G_~d~ and _B_~d~ are examined.
 _R_, _G_ and _B_ are treated as integers between 0 and 31 and _R_~d~, _G_~d~ and
 _B_~d~ as two's-complement integers between -4 and {plus}3.
 First, _R_ and _R_~d~ are added, and if the sum is not within the interval
-[0..31], the `T' mode is selected.
+[0..31], the '`T`' mode is selected.
 Otherwise, if the sum of _G_ and _G_~d~ is outside the interval [0..31],
-the `H' mode is selected.
+the '`H`' mode is selected.
 Otherwise, if the sum of _B_ and _B_~d~ is outside of the interval [0..31],
-the `planar' mode is selected.
+the '`planar`' mode is selected.
 Finally, if all of the aforementioned sums lie between 0 and 31, the
-`differential' mode is selected.
+'`differential`' mode is selected.
 
-The layout of the bits used to decode the `differential' mode is shown
+The layout of the bits used to decode the '`differential`' mode is shown
 in <<Table-etc2punch-dataformat>> part (b). In this mode, the 4{times}4
 block is split into two subblocks of either size 2{times}4 or 4{times}2.
 This is controlled by bit 32, which we dub the _flip bit_ (_F~B~_ in
@@ -1520,7 +1521,7 @@ the _flip bit_ is 1, the block is divided into two 4{times}2
 subblocks on top of each other, as shown in <<Table-etc2-ontop>>. For each
 subblock, a _base color_ is stored.
 
-In the `differential' mode, following the layout shown in
+In the '`differential`' mode, following the layout shown in
 <<Table-etc2punch-dataformat>> part (b), the _base color_ for subblock
 1 is derived from the five-bit codewords _R_, _G_ and _B_.
 These five-bit codewords are extended to eight bits by replicating the
@@ -1557,10 +1558,10 @@ are:
 
 Note that these additions will not under- or overflow, or one of the
 alternative decompression modes would have been chosen instead of the
-`differential' mode.
+'`differential`' mode.
 
 [[Table-etc2punch-modifiers-a]]
-.ETC2 intensity modifier sets for the `differential' if `opaque' (_Op_) is set
+.ETC2 intensity modifier sets for the '`differential`' if '`opaque`' (_Op_) is set
 [cols="3,1,1,1,1",options="header",width="40%"]
 |====
 ^| _Table codeword_  4+^| Modifier table
@@ -1575,7 +1576,7 @@ alternative decompression modes would have been chosen instead of the
 |====
 
 [[Table-etc2punch-modifiers-b]]
-.ETC2 intensity modifier sets for the `differential' if `opaque' (_Op_) is unset
+.ETC2 intensity modifier sets for the '`differential`' if '`opaque`' (_Op_) is unset
 [cols="3,1,1,1,1",options="header",width="40%"]
 |====
 ^| _Table codeword_  4+^| Modifier table
@@ -1594,9 +1595,9 @@ codewords_: For subblock 1, _table codeword 1_ is used (bits 39..37), and
 for subblock 2, _table codeword 2_ is used (bits 36..34), see
 <<Table-etc2punch-dataformat>> part (b).
 The _table codeword_ is used to select one of eight modifier tables.
-If the `opaque'-bit (bit 33) is set, <<Table-etc2punch-modifiers-a>> is used.
+If the '`opaque`'-bit (bit 33) is set, <<Table-etc2punch-modifiers-a>> is used.
 If it is unset, <<Table-etc2punch-modifiers-b>> is used.
-For instance, if the `opaque'-bit is 1 and the _table codeword_ is 010
+For instance, if the '`opaque`'-bit is 1 and the _table codeword_ is 010
 binary = 2, then the modifier table [-29,{nbsp}-9,{nbsp}9,{nbsp}29] is selected for
 the corresponding sub-block.
 Note that the values in <<Table-etc2punch-modifiers-a>> and
@@ -1614,10 +1615,10 @@ irrespectively of the _flip bit_.
 
 <<<
 
-If the `opaque'-bit (bit 33) is set, the _pixel index_ bits are decoded
+If the '`opaque`'-bit (bit 33) is set, the _pixel index_ bits are decoded
 using <<Table-etc2punch-pixelindices-a>>. If the
-`opaque'-bit is unset, <<Table-etc2punch-pixelindices-b>>
-will be used instead. If, for instance, the `opaque'-bit is 1, and the
+'`opaque`'-bit is unset, <<Table-etc2punch-pixelindices-b>>
+will be used instead. If, for instance, the '`opaque`'-bit is 1, and the
 _pixel index_ bits are 01 binary{nbsp}={nbsp}1, and the modifier table
 [-29,{nbsp}-9,{nbsp}9,{nbsp}29] is used, then the _modifier_ value
 selected for that pixel is 29 (see <<Table-etc2punch-pixelindices-a>>).
@@ -1630,7 +1631,7 @@ These values are then clamped to [0..255], resulting in the
 color (255,{nbsp}37,{nbsp}45).
 
 [[Table-etc2punch-pixelindices-a]]
-.ETC2 mapping from pixel index values to modifier values when `opaque' bit is set
+.ETC2 mapping from pixel index values to modifier values when '`opaque`' bit is set
 [cols="1,1,3",width="50%"]
 |====
 2+^| *_Pixel index_ value* .2+^.^| *Resulting _modifier_ value*
@@ -1642,7 +1643,7 @@ color (255,{nbsp}37,{nbsp}45).
 |====
 
 [[Table-etc2punch-pixelindices-b]]
-.ETC2 mapping from pixel index values to modifier values when `opaque' bit is unset
+.ETC2 mapping from pixel index values to modifier values when '`opaque`' bit is unset
 [cols="1,1,3",width="50%"]
 |====
 2+^| *_Pixel index_ value* .2+^.^| *Resulting _modifier_ value*
@@ -1653,16 +1654,16 @@ color (255,{nbsp}37,{nbsp}45).
 ^| 0 ^| 1 | {nbsp} {plus}b (large positive value)
 |====
 
-The alpha component is decoded using the `opaque'-bit, which is
+The alpha component is decoded using the '`opaque`'-bit, which is
 positioned in bit 33 (see
-<<Table-etc2punch-dataformat>> part (b)). If the `opaque'-bit is
+<<Table-etc2punch-dataformat>> part (b)). If the '`opaque`'-bit is
 set, alpha is always 255.
-However, if the `opaque'-bit is zero, the alpha-value depends on the pixel indices;
+However, if the '`opaque`'-bit is zero, the alpha-value depends on the pixel indices;
 if MSB==1 and LSB==0, the alpha value will be zero, otherwise it will be 255.
 Finally, if the alpha value equals 0, the red, green and blue components will also
 be zero.
 
-[source]
+[source,c]
 ----
 if (opaque == 0 && MSB == 1 && LSB == 0) {
   red = 0;
@@ -1676,16 +1677,16 @@ if (opaque == 0 && MSB == 1 && LSB == 0) {
 
 Hence _paint color 2_ will equal _RGBA_ = (0,{nbsp}0,{nbsp}0,{nbsp}0) if opaque = 0.
 
-In the example above, assume that the `opaque'-bit was instead
+In the example above, assume that the '`opaque`'-bit was instead
 0. Then, since the MSB = 0 and LSB 1, alpha will be 255, and the final
 decoded _RGBA_-tuple will be (255,{nbsp}37,{nbsp}45,{nbsp}255).
 
-The `T' and `H' compression modes share some characteristics: both use
+The '`T`' and '`H`' compression modes share some characteristics: both use
 two _base colors_ stored using 4 bits per channel. These bits are not
 stored sequentially, but in the layout shown in
 <<Table-etc2punch-dataformat>> part (c) and
 <<Table-etc2punch-dataformat>> part (d).
-To clarify, in the `T' mode, the two colors are constructed as follows:
+To clarify, in the '`T`' mode, the two colors are constructed as follows:
 
 [latexmath]
 ++++
@@ -1695,7 +1696,7 @@ To clarify, in the `T' mode, the two colors are constructed as follows:
 \end{align*}
 ++++
 
-In the `H' mode, the two colors are constructed as follows:
+In the '`H`' mode, the two colors are constructed as follows:
 
 [latexmath]
 ++++
@@ -1709,11 +1710,11 @@ The function _extend4to8bits_({cdot}) just replicates the four bits
 twice. This is equivalent to multiplying by 17. As an example,
 _extend4to8bits_(1101b) equals 11011101b{nbsp}={nbsp}221.
 
-Both the `T' and `H' modes have four _paint colors_ which are the
+Both the '`T`' and '`H`' modes have four _paint colors_ which are the
 colors that will be used in the decompressed block, but they are
-assigned in a different manner. In the `T' mode, _paint color 0_ is
+assigned in a different manner. In the '`T`' mode, _paint color 0_ is
 simply the first _base color_, and _paint color 2_ is the second _base
-color_. To obtain the other _paint colors_, a `distance' is first
+color_. To obtain the other _paint colors_, a '`distance`' is first
 determined, which will be used to modify the luminance of one of the
 _base colors_. This is done by combining the values _d~a~_ and _d~b~_ shown
 in <<Table-etc2punch-dataformat>> part (c) by
@@ -1722,9 +1723,9 @@ then using this value as an index into the small look-up table shown
 in <<Table-etc2-distancetable>>. For example, if _d~a~_ is 10 binary and
 _d~b~_ is 1 binary, the index is 101 binary and the selected distance _d_
 will be 32. _Paint color 1_ is then equal to the second _base color_ with
-the `distance' _d_ added to each channel, and _paint color 3_ is the
-second _base color_ with the `distance' _d_ subtracted. In summary, to
-determine the four _paint colors_ for a `T' block:
+the '`distance`' _d_ added to each channel, and _paint color 3_ is the
+second _base color_ with the '`distance`' _d_ subtracted. In summary, to
+determine the four _paint colors_ for a '`T`' block:
 
 [latexmath]
 ++++
@@ -1741,7 +1742,7 @@ In both cases, the value of each channel is clamped to within [0..255].
 Just as for the differential mode, the _RGB_ channels are set to zero if
 alpha is zero, and the alpha component is calculated the same way:
 
-[source]
+[source,c]
 ----
 if (opaque == 0 && MSB == 1 && LSB == 0) {
   red = 0;
@@ -1753,15 +1754,15 @@ if (opaque == 0 && MSB == 1 && LSB == 0) {
 }
 ----
 
-A `distance' value is computed for the `H' mode as well, but doing so
+A '`distance`' value is computed for the '`H`' mode as well, but doing so
 is slightly more complex. In order to construct the three-bit index
 into the distance table shown in <<Table-etc2-distancetable>>, _d~a~_
 and _d~b~_ shown in <<Table-etc2punch-dataformat>> part (d) are used
 as the most significant bit and middle bit, respectively, but the
 least significant bit is computed as (_base color 1_ value latexmath:[\geq]
-_base color 2_ value), the `value' of a color for the comparison being equal to
+_base color 2_ value), the '`value`' of a color for the comparison being equal to
 (_R_{nbsp}latexmath:[\ll]{nbsp}16){nbsp}{plus}{nbsp}(_G_{nbsp}latexmath:[\ll]{nbsp}8)_{nbsp}{plus}{nbsp}B_.
-Once the `distance' _d_ has been determined for an `H' block, the four
+Once the '`distance`' _d_ has been determined for an '`H`' block, the four
 _paint colors_ will be:
 
 [latexmath]
@@ -1777,7 +1778,7 @@ _paint colors_ will be:
 Yet again, _RGB_ is zeroed if alpha is 0 and the alpha component is
 determined the same way:
 
-[source]
+[source,c]
 ----
 if (opaque == 0 && MSB == 1 && LSB == 0) {
   red = 0;
@@ -1793,24 +1794,24 @@ Hence _paint color 2_ will have _R_{nbsp}=_{nbsp}G{nbsp}_=_{nbsp}B{nbsp}_={nbsp}
 if opaque = 0.
 
 Again, all color components are clamped to within [0..255]. Finally, in
-both the `T' and `H' modes, every pixel is assigned one of the four
+both the '`T`' and '`H`' modes, every pixel is assigned one of the four
 _paint colors_ in the same way the four _modifier_ values are
-distributed in `individual' or `differential' blocks. For example, to
+distributed in '`individual`' or '`differential`' blocks. For example, to
 choose a _paint color_ for pixel _d_, an index is constructed using bit 19
 as most significant bit and bit 3 as least significant bit. Then, if a
 pixel has index 2, for example, it will be assigned _paint color 2_.
 
 The final mode possible in an RGB ETC2 with punchthrough alpha --
-compressed block is the `planar' mode. In this mode, the `opaque'-bit
-must be 1 (a valid encoder should not produce an `opaque'-bit equal to
-0 in the planar mode), but should the `opaque'-bit anyway be 0 the
-decoder should treat it as if it were 1. In the `planar' mode, three
+compressed block is the '`planar`' mode. In this mode, the '`opaque`'-bit
+must be 1 (a valid encoder should not produce an '`opaque`'-bit equal to
+0 in the planar mode), but should the '`opaque`'-bit anyway be 0 the
+decoder should treat it as if it were 1. In the '`planar`' mode, three
 _base colors_ are supplied and used to form a color plane used to
 determine the color of the individual pixels in the block.
 
 All three _base colors_ are stored in _RGB_:676 format, and stored in the
 manner shown in <<Table-etc2punch-dataformat>> part (f).
-The two secondary colors are given the suffix `h' and `v', so that the
+The two secondary colors are given the suffix '`h`' and '`v`', so that the
 red component of the three colors are _R_, _R_~h~ and _R_~v~, for example.
 Some color channels are split into non-consecutive bit-ranges; for
 example _B_ is reconstructed using _B_^5^ as the most-significant bit,

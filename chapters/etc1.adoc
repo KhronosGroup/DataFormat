@@ -37,7 +37,7 @@ _d_~3~ _h_~3~ _l_~3~ _p_~3~ _d_~4~ _h_~4~ _l_~4~ _p_~4~.
 
 [[ETC18x8]]
 .Pixel layout for an 8×8 texture using four ETC1 compressed blocks
-image::{images}/ETCletter8x8.svg[width="{svgpdf@pdf:218pt:327}",align="center"]
+image::{images}/ETCletter8x8.svg[width="327",pdfwidth="218pt",align="center"]
 
 Note how pixel _a_~2~ in the second block is adjacent to pixel _m_~1~ in the first block.
 
@@ -63,13 +63,13 @@ shown in <<ETC1layout>>.
 
 [[ETC1layout]]
 .Pixel layout for an ETC1 compressed block
-image::{images}/ETCletterdirections.svg[width="{svgpdf@pdf:115pt:173}",align="center"]
+image::{images}/ETCletterdirections.svg[width="173",pdfwidth="115pt",align="center"]
 
 There are two modes in ETC1: the
-`individual' mode and the `differential' mode. Which mode is
+'`individual`' mode and the '`differential`' mode. Which mode is
 active for a particular 4{times}4 block is controlled by bit 33, which
-we call _diff bit_. If _diff bit_ = 0, the `individual' mode is
-chosen, and if _diff bit_ = 1, then the `differential' mode is
+we call _diff bit_. If _diff bit_ = 0, the '`individual`' mode is
+chosen, and if _diff bit_ = 1, then the '`differential`' mode is
 chosen. The bit layout for the two modes are different: The bit
 layout for the individual mode is shown in <<ETC1format>> <<ETC1individual,part a>> and
 <<ETC1sharedbits,part c>>, and the bit layout for the differential mode is laid out
@@ -171,17 +171,17 @@ of each other, as shown in <<ETC14x2>>.
 
 [[ETC12x4]]
 .Two 2{times}4-pixel ETC1 subblocks side-by-side
-image::{images}/ETC2x4.svg[width="{svgpdf@pdf:142pt:213}",align="center"]
+image::{images}/ETC2x4.svg[width="213",pdfwidth="142pt",align="center"]
 
 [[ETC14x2]]
 .Two 4{times}2-pixel ETC1 subblocks on top of each other
-image::{images}/ETC4x2.svg[width="{svgpdf@pdf:142pt:213}",align="center"]
+image::{images}/ETC4x2.svg[width="213",pdfwidth="142pt",align="center"]
 
 In both individual and differential mode, a _base color_ for each
 subblock is stored, but the way they are stored is different in
 the two modes:
 
-In the `individual' mode (_diff bit_ = 0), the _base color_ for
+In the '`individual`' mode (_diff bit_ = 0), the _base color_ for
 subblock 1 is derived from the codewords _R_ (bits 63..60), _G_
 (bits 55..52) and _B_ (bits 47..44), see <<ETC1individual,section a>>
 of <<ETC1format>>.
@@ -206,7 +206,7 @@ mode are:
 \end{align*}
 ++++
 
-In the `differential' mode (_diff bit_ = 1), the _base color_ for
+In the '`differential`' mode (_diff bit_ = 1), the _base color_ for
 subblock 1 is derived from the five-bit codewords _R_,
 _G_ and _B_.
 These five-bit codewords are extended to eight bits by
@@ -249,7 +249,7 @@ that the extension to eight bits is performed _after_ the
 addition.
 
 After obtaining the base color, the operations are the same for
-the two modes `individual' and `differential'. First a table is
+the two modes '`individual`' and '`differential`'. First a table is
 chosen using the table codewords: For subblock 1, table codeword 1
 is used (bits 39..37), and for subblock 2, table codeword 2 is used
 (bits 36..34), see <<ETC1format>>. The table codeword is used to
@@ -260,7 +260,7 @@ Note that the values in <<ETC1modifiersets>> are valid for all
 textures and can therefore be hardcoded into the decompression unit.
 
 Next, we identify which _modifier_ value to use from the modifier
-table using the two `pixel index' bits. The pixel index bits are
+table using the two '`pixel index`' bits. The pixel index bits are
 unique for each pixel. For instance, the pixel index for pixel _d_
 (see <<ETC1layout>>) can be found in bits 19 (most significant bit,
 MSB), and 3 (least significant bit, LSB), see <<ETC1sharedbits,section c>> of
