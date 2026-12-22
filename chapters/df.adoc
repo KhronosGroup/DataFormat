@@ -382,7 +382,7 @@ relative to the start of the buffer as:
 pixelOffset = x | (y * 16);
 ----
 
-a 16{times}12 image comprised of 4{times}4 tiles may calculate the
+a 16{times}12 image comprising 4{times}4 tiles may calculate the
 pixel offset relative to the start of the buffer as:
 
 [source,c]
@@ -1029,14 +1029,14 @@ increasing order.
 For example, a 16-bit big-endian word in memory can be described by one
 sample describing bits 0..7, coming from the higher byte address, followed
 by one sample describing bits 8..15, coming from the lower address.
-These samples comprise a single _virtual sample_, of 16 bits.
+These samples compose a single _virtual sample_, of 16 bits.
 
 <<RGB565BEEncoding>> shows how multiple contributions to single value
 can be used to represent a channel which, due to a big-endian native
 word type (high bits stored in lower byte addresses), is not contiguous
 in a little-endian representation (low bits stored in lower byte
 addresses).
-Here, channels are comprised of consecutive bits from a 16-bit big-endian
+Here, channels comprise consecutive bits from a 16-bit big-endian
 word; the bits of each channel cease to be contiguous when the memory
 bytes are interpreted in little-endian order for the logical bit stream.
 The bit contributions to each channel from each bit location are shown in
@@ -1433,8 +1433,8 @@ to a multiple of four bytes relative to the start of the descriptor;
 NOTE: This restriction was not present in versions of the Khronos
 Data Format Specification prior to version 1.3.
 
-The layout of the data structures described here are comprised solely
-of 32-bit words, and for canonical communication between devices are
+The layout of the data structures described here comprise solely
+32-bit words, and for canonical communication between devices are
 assumed to be stored with a little-endian representation.
 For efficiency, applications may choose to convert the descriptor
 to the native endianness of the underlying hardware where all
@@ -4674,7 +4674,7 @@ Samples with offsets within the range of the logical bit stream describe
 the index of the palette; *_sampleUpper_* is used to indicate the number
 of entries in the palette (which may be lower than could be addressed by
 the number of bits available).
-The index can be comprised of multiple samples, supporting non-contiguous
+The index can comprise multiple samples, supporting non-contiguous
 bits.
 
 The four bits encoding *_channelType_* indicate a choice of palette in
