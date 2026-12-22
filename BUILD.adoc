@@ -1,7 +1,7 @@
 // Copyright 2014-2026 The Khronos Group Inc.
 // SPDX-License-Identifier: CC-BY-4.0
 
-= Khronos^(TM) Data Format Specification Build Instructions and Notes
+= Khronos^®^ Data Format Specification Build Instructions and Notes
 :toc2:
 :toclevels: 2
 
