@@ -5,7 +5,7 @@ ifdef::env-github[]
 :note-caption: :information_source:
 endif::[]
 
-= Khronos^(TM)^ Data Format Specification
+= Khronos^®^ Data Format Specification
 
 The Khronos Data Format Specification describes a portable mechanism
 for describing a wide range of image/texture formats and other forms
