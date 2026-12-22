@@ -1,6 +1,6 @@
 /* The Khronos Data Format Specification (version 1.4.0) */
 /*
-** Copyright 2015-2025 The Khronos Group Inc.
+** Copyright 2015-2026 The Khronos Group Inc.
 ** SPDX-License-Identifier: Apache-2.0
 */
 

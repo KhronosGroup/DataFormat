@@ -1,0 +1,59 @@
+// Copyright 2014-2026 The Khronos Group Inc.
+// SPDX-License-Identifier: CC-BY-4.0
+
+= Khronos^®^ Data Format Specification
+Andrew Garrard
+// The Makefile sets :revnumber: and :revremark: via passing -a options
+// to AsciiDoctor.
+:revdate: {docdatetime}
+:data-uri:
+:!icons:
+:toc2:
+:toclevels: 2
+:numbered:
+:source-highlighter: rouge
+:rouge-style: github
+:docinfo: shared-header
+:docinfodir: {config}/dataformat
+:title-logo-image: image:{images}/Khronos_RGB_June18.svg[top="25%"]
+:attribute-missing: warn
+:table-stripes: even
+:icons: font
+
+// Various special / math symbols. This is easier to edit with than Unicode.
+include::{config}/attribs.adoc[]
+
+// Table of contents is inserted here
+toc::[]
+
+// TODO restore this when chapters are split into separate files for Antora
+// :leveloffset: 1
+
+<<<<
+
+:test: 0
+ifeval::["{test}"=="1"]
+
+// Test markup so we don't have to build the full spec
+ifndef::backend-html5[]
+= Color conversions
+endif::[]
+
+include::{chapters}/transferfunctions.adoc[]
+
+include::{chapters}/bptc.adoc[]
+
+endif::[]
+
+ifeval::["{test}"!="1"]
+
+// Chapters
+
+include::{chapters}/df.adoc[]
+
+// Appendices
+// :numbered!:
+//
+// include::{appendices}/spirvenv.adoc[]
+
+endif::[]
