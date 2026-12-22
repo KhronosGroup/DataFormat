@@ -61,7 +61,7 @@ in a timely fashion.
 
 == Branch Structure
 
-The current Specification (Data Format 1.3) is maintained in the default
+The current Specification (Data Format 1.4) is maintained in the default
 branch (currently `main`) of the repository.
 
 
