@@ -47,6 +47,28 @@ endif::[]
 
 ifeval::["{test}"!="1"]
 
+[.legal]
+--
+include::config/copyright-spec.adoc[]
+--
+
+'''
+
+[abstract]
+--
+This document describes a data format specification for non-opaque
+(user-visible) representations of user data to be used by, and shared
+between, Khronos standards. The intent of this specification is to
+avoid replication of incompatible format descriptions between standards
+and to provide a definitive mechanism for describing data that avoids
+excluding useful information that may be ignored by other standards.
+Other APIs are expected to map internal formats to this standard scheme,
+allowing formats to be shared and compared. This document also acts as
+a reference for the memory layout of a number of common compressed
+texture formats, and describes conversion between a number of common
+color spaces.
+--
+
 // Chapters
 
 include::{chapters}/df.adoc[]

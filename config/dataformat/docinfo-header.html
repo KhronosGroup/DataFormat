@@ -4,11 +4,16 @@ table.exampledfd td, th {
   padding-top: 0;
   padding-bottom: 0;
 }
+
 /* Override khronos.css. Default is set to even via table-stripes attribute instead. */
 table tr.even, table tr.alt, table tr:nth-of-type(even) { background: inherit; }
 /* Then these let us have per-table overrides as per Asciidoctor. */
 table.stripes-none { background: inherit; }
 table.stripes-all>*>tr,table.stripes-odd>*>tr:nth-of-type(odd),table.stripes-even>*>tr:nth-of-type(even),table.stripes-hover>*>tr:hover{ background:#f8f8f7; }
+
+div.legal p {
+  font-size: 70%;
+}
 
 </style>
 <div style="text-align: center;">
