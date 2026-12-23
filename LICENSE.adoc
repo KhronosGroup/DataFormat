@@ -1,7 +1,7 @@
 // Copyright 2020-2026 The Khronos Group Inc.
 // SPDX-License-Identifier: CC-BY-4.0
 
-= LICENSE File for the KhronosGroup/Vulkan-Docs Project
+= LICENSE File for the KhronosGroup/DataFormat Project
 
 Files in this repository fall under one of these licenses:
 
@@ -21,14 +21,17 @@ Files in this repository fall under one of these licenses:
   ** MIT License
   ** For files copied from other MIT-licensed projects
 
-  * SPDX license identifier: "`LicenseRef-MPLUS`"
-  ** M+ Font License
+  * SPDX license identifier: "`OFL-1.1`"
+  ** Open Font License
   ** For fonts derived from the M+ Font Project
-  ** This license is open source, but not OSI approved
+
+  ** SPDX-License-Identifier = "LicenseRef-KhronosSpecCopyright"
+  ** Khronos Specification Copyright
+  ** For the .adoc file of the text of this copyright
 
 Full license text of these licenses is available at:
 
   * Apache-2.0: https://opensource.org/licenses/Apache-2.0
   * MIT: https://opensource.org/licenses/MIT
   * CC-BY-4.0: https://creativecommons.org/licenses/by/4.0/legalcode
-  * LicenseRef-MPLUS: https://osdn.net/softwaremap/trove_list.php?form_cat=370
+  * OFL-1.1: https://openfontlicense.org
