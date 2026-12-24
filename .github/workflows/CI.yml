@@ -40,7 +40,7 @@ jobs:
           if [[ $GITHUB_REF_TYPE =~ "tag" ]]; then
             make SPECREMARK="from git tag $GITHUB_REF_NAME" html
           else
-            make SPECREMARK="from git branch: $GITHUB_REF_NAME commit: $GITHUB_SHA" html
+            make SPECREMARK="from git branch: $GITHUB_REF_NAME, commit: $GITHUB_SHA" html
           fi
       - name: Package generated spec
         # https://github.com/actions/upload-artifact#limitations
