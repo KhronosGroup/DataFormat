@@ -39,9 +39,9 @@ jobs:
         shell: bash
         run: |
           if [[ $GITHUB_REF_TYPE =~ "tag" ]]; then
-            make SPECREMARK="from git tag $GITHUB_REF_NAME" html
+            make SPECREMARK="from git tag $GITHUB_REF_NAME"
           else
-            make SPECREMARK="from git branch: $GITHUB_REF_NAME, commit: $GITHUB_SHA" html
+            make SPECREMARK="from git branch: $GITHUB_REF_NAME, commit: $GITHUB_SHA"
           fi
       - name: Package generated spec
         # https://github.com/actions/upload-artifact#limitations
