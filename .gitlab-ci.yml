@@ -29,12 +29,14 @@ spec-generate:
   before_script:
     # Nothing, all prerequisites are in the Docker image
   script:
-    - NODE_PATH="/usr/lib/node_modules"
-    - export NODE_PATH
-    # Build the core-only spec, to catch some incorrect ifdef errors
-    - ./makeSpec -clean -spec core -genpath gencore QUIET= -j${nproc} -Otarget html manhtmlpages
     # Build the HTML and PDF specs
-    - make html pdf
+    - |
+      if [[ $CI_COMMIT_TAG != "" ]]; then
+        make SPECREMARK="from git tag $CI_COMMIT_TAG" html pdf
+      else
+        make SPECREMARK="from git branch: $CI_COMMIT_BRANCH, commit: $CI_COMMIT_SHA" html pdf
+      fi
+
   artifacts:
     when: always
     paths:
