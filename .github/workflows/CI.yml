@@ -36,6 +36,7 @@ jobs:
       - name: Build the Data Format specification
         # The git commands for getting the ref and commit for SPECREMARK often do not
         # work in workflows for not-well-understood reasons so set SPECREMARK here.
+        shell: bash
         run: |
           if [[ $GITHUB_REF_TYPE =~ "tag" ]]; then
             make SPECREMARK="from git tag $GITHUB_REF_NAME" html
