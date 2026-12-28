@@ -59,6 +59,8 @@ PDFMATHDIR = $(OUTDIR)/equations_temp
 VERBOSE =
 
 # asciidoc attributes to set (defaults are usually OK)
+# KATEX 'embed' to include KaTeX CSS and fonts in the output html
+#       'link' to reference an installed copy.
 # NOTEOPTS sets options controlling which NOTEs are generated
 # PATCHVERSION is the minor document release version
 # ATTRIBOPTS sets the API revision and enables KaTeX generation
@@ -67,6 +69,7 @@ VERBOSE =
 # ADOCEXTS asciidoctor extensions to load
 # ADOCOPTS options for asciidoc->HTML5 output
 
+KATEX         = embed
 NOTEOPTS      =
 SPECREVISION  = 1.4
 PATCHVERSION  = 0
@@ -98,6 +101,7 @@ ATTRIBOPTS   = -a revnumber="$(SPECREVISION)" \
 	       -a appendices=$(SPECDIR)/appendices \
 	       -a chapters=$(SPECDIR)/chapters \
 	       -a images=$(IMAGEPATH) \
+	       -a katex=$(KATEX) \
 	       $(EXTRAATTRIBS)
 ADOCMISCOPTS = --failure-level ERROR
 # Non target-specific Asciidoctor extensions and options
@@ -105,20 +109,29 @@ ADOCEXTS     = -r $(CONFIGS)/open_listing_block.rb
 ADOCOPTS     = -d book $(ADOCMISCOPTS) $(ATTRIBOPTS) $(NOTEOPTS) $(VERBOSE) $(ADOCEXTS)
 
 # HTML target-specific Asciidoctor extensions and options
-ADOCHTMLEXTS = -r $(CONFIGS)/katex_replace.rb \
+ADOCHTMLEXTS = -r $(CONFIGS)/katex_embed.rb \
 	       -r $(CONFIGS)/loadable_html.rb
 
-# ADOCHTMLOPTS relies on the relative runtime path from the output HTML
-# file to the katex scripts being set with KATEXDIR. This is overridden
-# by some targets.
-# KaTeX source is copied from KATEXSRCDIR in the repository to
-# KATEXINSTDIR in the output directory.
-# KATEXDIR is the relative path from a target to KATEXINSTDIR, since
+# ADOCHTMLOPTS relies on either the relative runtime path from the output
+# HTML file to the KaTeX scripts (KATEX = link) or the path to the KaTeX
+# source (KATEX = embed) being set with KATEXDIR.
+# When KATEX = link, KaTeX source is copied from KATEXSRCDIR in the
+# repository to KATEXINSTDIR in the output directory. KATEXDIR must
+# then be the relative path from a target to KATEXINSTDIR, since
 # that is coded into CSS, and set separately for each HTML target.
+# When KATEX = embed, KATEX must be the path to KATEXSRCDIR so the
+# katex_replace extension can copy and embed the needed parts.
 # ADOCHTMLOPTS also relies on the absolute build-time path to the
 # 'stylesdir' containing our custom CSS.
 KATEXSRCDIR  = $(ROOTDIR)/katex
 KATEXINSTDIR = $(OUTDIR)/katex
+ifeq ($(KATEX), embed)
+  KATEXDIR = $(KATEXSRCDIR)
+else ifeq ($(KATEX), link)
+  KATEXDIR = ../katex
+else
+  $(error Unknown value for KATEX: '$(KATEX)'. It must be 'embed' or 'link')
+endif
 ADOCHTMLOPTS = $(ADOCHTMLEXTS) -a katexpath=$(KATEXDIR) \
 	       -a stylesheet=khronos.css \
 	       -a stylesdir=$(ROOTDIR)/config \
@@ -167,8 +180,10 @@ $(KATEXINSTDIR): $(KATEXSRCDIR)
 
 html: $(HTMLDIR)/dataformat.html
 
-$(HTMLDIR)/dataformat.html: KATEXDIR = ../katex
-$(HTMLDIR)/dataformat.html: $(SPECSRC) $(COMMONDOCS) $(HTMLDOCS) $(KATEXINSTDIR) Makefile
+ifeq ($(KATEX), link)
+  $(HTMLDIR)/dataformat.html: $(KATEXINSTDIR)
+endif
+$(HTMLDIR)/dataformat.html: $(SPECSRC) $(COMMONDOCS) $(HTMLDOCS) Makefile
 	$(QUIET)$(ASCIIDOC) -b html5 $(ADOCOPTS) $(ADOCHTMLOPTS) -o $@ $(SPECSRC)
 	$(QUIET)$(TRANSLATEMATH) $@
 
