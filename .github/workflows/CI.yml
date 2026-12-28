@@ -34,6 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Build the Data Format specification
+        id: build
         # The git commands for getting the ref and commit for SPECREMARK
         # often do not work here, possibly because GitHub does odd things
         # with checked out branches. Set SPECREMARK here instead.
@@ -43,10 +44,13 @@ jobs:
         shell: bash    # For `if [[`.
         run: |
           if [[ $GITHUB_REF_TYPE =~ "tag" ]]; then
-            make SPECREMARK="from git tag $GITHUB_REF_NAME" html
+            make SPECREMARK="from git tag $GITHUB_REF_NAME" html pdf
           else
             make SPECREMARK="from git branch: $GITHUB_REF_NAME, commit: $GITHUB_SHA" html
           fi
+      - name: ls files on failure
+        if: failure() && steps.build.outcome == 'failure'
+        run: ls -l /__w/DataFormat/DataFormat/out/equations_temp/stem-*.svg
       - name: Package generated spec
         # https://github.com/actions/upload-artifact#limitations
         # upload-artifact would upload many different files individually to
