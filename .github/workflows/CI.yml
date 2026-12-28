@@ -22,7 +22,7 @@ jobs:
     container:
       image: khronosgroup/docker-images@sha256:f1ca671f3bdb10ad49e238b9bf28853088a21af49504498fc9084c9b4fea4762
       volumes:
-        -  ${{ github_workspace }}:/DataFormat
+        -  ${{ github.workspace }}:/DataFormat
 
     steps:
       - uses: actions/checkout@v5
