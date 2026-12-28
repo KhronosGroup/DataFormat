@@ -3840,8 +3840,7 @@ boolean flags; these are described in the enumeration
 ^| Bit mask of value ^| *++KHR_DF_MASK_FLAGS++* ^| 0xFF
 |====
 
-*++khr_df_flags_e++* *_flags_* = *++KHR_DF_MASK_FLAGS++* &
-(++bdb++[*++KHR_DF_WORD_FLAGS++*] >> *++KHR_DF_SHIFT_FLAGS++*);
+*++khr_df_flags_e++* *_flags_* = *++KHR_DF_MASK_FLAGS++* & (++bdb++[*++KHR_DF_WORD_FLAGS++*] >> *++KHR_DF_SHIFT_FLAGS++*);
 
 ==== [[KHR_DF_FLAG_ALPHA_PREMULTIPLIED]]*++KHR_DF_FLAG_ALPHA_PREMULTIPLIED++* (= 1)
 
@@ -3990,8 +3989,10 @@ no *_bytesPlane_* value is zero, 8 planes are considered to exist.
 ^| Bit mask of value ^| *++KHR_DF_MASK_BYTESPLANE[0..7]++* ^| 0xFF
 |====
 
+// Space between ]] is essential to avoid KaTeX confusion that results in loss
+// of entire text between outer []. Space after [ is for balance in the output.
 *++uint32_t++* *_bytesPlane[0..7]_* = *++KHR_DF_MASK_BYTESPLANE[0..7]++* & +
-(++bdb++[*++KHR_DF_WORD_BYTESPLANE[0..7]++*] >> *++KHR_DF_SHIFT_BYTESPLANE[0..7]++*);
+(++bdb++[ *++KHR_DF_WORD_BYTESPLANE[0..7] ++*] >> *++KHR_DF_SHIFT_BYTESPLANE[0..7]++*);
 
 NOTE: In versions of this specification prior to 1.3, there was no
 facility for the "`extension bit`", and a *_bytesPlane0_*  value of
