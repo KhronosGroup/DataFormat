@@ -46,7 +46,7 @@ jobs:
           if [[ $GITHUB_REF_TYPE =~ "tag" ]]; then
             make SPECREMARK="from git tag $GITHUB_REF_NAME" html pdf
           else
-            make SPECREMARK="from git branch: $GITHUB_REF_NAME, commit: $GITHUB_SHA" html
+            make SPECREMARK="from git branch: $GITHUB_REF_NAME, commit: $GITHUB_SHA" html pdf
           fi
       - name: ls files on failure
         if: failure() && steps.build.outcome == 'failure'
