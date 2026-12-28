@@ -36,7 +36,7 @@ jobs:
       # output. Asciidoctor thinks the `__` is markup, gets very confused
       # because they are unbalanced and generates invalid HTML which causes
       # the conversion to pdf to fail. Explicitly mount to a directory without
-      # `__`. The build step
+      # `__`. The build step will cd to this directory.
       volumes:
         -  ${{ github.workspace }}:/DataFormat
 
