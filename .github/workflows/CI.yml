@@ -43,6 +43,7 @@ jobs:
         # mysterious.
         shell: bash    # For `if [[`.
         run: |
+          git config --global --add safe.directory '*'
           if [[ $GITHUB_REF_TYPE =~ "tag" ]]; then
             make SPECREMARK="from git tag $GITHUB_REF_NAME" html pdf
           else
