@@ -53,8 +53,8 @@ HTMLDIR   = $(OUTDIR)/html
 PDFDIR	  = $(OUTDIR)/pdf
 
 # PDF Equations are written to SVGs, this dictates the location to store those files (temporary)
-# Generate a relative path, to work around asciidoctor-pdf issues with
-# Github Actions' '/__w' repository location default.
+# Generate a relative path, to work around asciidoctor-pdf issues treating
+# as markup the `__` in Github Actions' '/__w' repository location default.
 PDFMATHDIR = $(shell realpath --canonicalize-missing --relative-to=. $(PDFDIR)/equations_temp)
 
 # Set VERBOSE to -v to see what asciidoc is doing.
