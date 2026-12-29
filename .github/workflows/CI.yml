@@ -29,16 +29,7 @@ jobs:
   spec-generate:
     name: Build the Data Format specification
     runs-on: ubuntu-latest
-    container:
-      image: khronosgroup/docker-images@sha256:f1ca671f3bdb10ad49e238b9bf28853088a21af49504498fc9084c9b4fea4762
-      # The default mount point is /__w/DataFormat/DataFormat which appears
-      # in the file names of the stem .svg files generated for the pdf
-      # output. Asciidoctor thinks the `__` is markup, gets very confused
-      # because they are unbalanced and generates invalid HTML which causes
-      # the conversion to pdf to fail. Explicitly mount to a directory without
-      # `__`. The build step will cd to this directory.
-      volumes:
-        -  ${{ github.workspace }}:/DataFormat
+    container: khronosgroup/docker-images@sha256:f1ca671f3bdb10ad49e238b9bf28853088a21af49504498fc9084c9b4fea4762
 
     steps:
       - uses: actions/checkout@v5
@@ -50,7 +41,6 @@ jobs:
         # here instead.
         shell: bash    # For `if [[`.
         run: |
-          cd /DataFormat
           if [[ $GITHUB_REF_TYPE =~ "tag" ]]; then
             make SPECREMARK="from git tag $GITHUB_REF_NAME" html pdf
           else
