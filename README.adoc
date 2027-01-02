@@ -5,7 +5,7 @@ ifdef::env-github[]
 :note-caption: :information_source:
 endif::[]
 
-= Khronos^(TM)^ Data Format Specification
+= Khronos^®^ Data Format Specification
 
 The Khronos Data Format Specification describes a portable mechanism
 for describing a wide range of image/texture formats and other forms
@@ -61,7 +61,7 @@ in a timely fashion.
 
 == Branch Structure
 
-The current Specification (Data Format 1.3) is maintained in the default
+The current Specification (Data Format 1.4) is maintained in the default
 branch (currently `main`) of the repository.
 
 
